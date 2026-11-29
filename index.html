@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Yeseva+One&family=Caveat:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=92" />
+    <link rel="stylesheet" href="style.css?v=95" />
   </head>
 
   <body>
@@ -220,31 +220,19 @@
 
     <!-- ===================== 6. Month four: the iced coffee ===================== -->
     <section id="scene-coffee" class="scene">
+      <div class="m4-hearts" id="m4-hearts" aria-hidden="true"></div>
+
       <div class="m4-page">
-
-        <div class="m4-bokeh" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="m4-drift" id="m4-drift" aria-hidden="true"></div>
-
         <div class="m4-top">
+          <p class="m4-crown" id="m4-crown" hidden></p>
           <p class="m4-hint" id="m4-hint"></p>
-          <div class="m4-stage" id="m4-stage">
-          </div>
+          <div class="m4-stage" id="m4-stage"></div>
           <div class="m4-steps" id="m4-steps"></div>
+          <button class="m4-open" id="m4-open" type="button" hidden></button>
         </div>
-
-        <section class="m4-finale" id="m4-finale" hidden>
-          <p class="m4-finale-message" id="m4-finale-message"></p>
-          <div class="m4-finale-letter" id="m4-finale-letter"></div>
-          <figure class="m4-finale-photo" id="m4-finale-photo">
-            <img id="m4-finale-img" alt="" />
-            <span class="m4-missing" id="m4-finale-missing" hidden></span>
-          </figure>
-          <p class="m4-finale-closing" id="m4-finale-closing"></p>
-        </section>
       </div>
 
+      <!-- a quarter of the letter -->
       <div class="m4-card" id="m4-card" hidden>
         <div class="m4-card-stack">
           <div class="m4-card-inner">
@@ -259,15 +247,50 @@
           <button class="m4-card-close" id="m4-card-close" type="button">close &#10048;</button>
         </div>
       </div>
+
+      <!-- the whole letter, behind an envelope -->
+      <div class="m4-letter" id="m4-letter" hidden>
+        <button class="m4-letter-close" id="m4-letter-close" type="button" aria-label="Close">&times;</button>
+
+        <div class="m4-env" aria-hidden="true">
+          <span class="m4-env-flap"></span>
+          <span class="m4-env-body"></span>
+          <span class="m4-env-text" id="m4-env-text"></span>
+        </div>
+
+        <div class="m4-sheet">
+          <h2 class="m4-letter-heading" id="m4-letter-heading"></h2>
+          <div class="m4-letter-body" id="m4-letter-body"></div>
+          <p class="m4-letter-sign" id="m4-letter-sign"></p>
+
+          <figure class="m4-letter-photo" id="m4-letter-photo">
+            <img id="m4-letter-img" alt="" />
+            <span class="m4-missing" id="m4-letter-missing" hidden></span>
+          </figure>
+          <p class="m4-letter-closing" id="m4-letter-closing"></p>
+
+          <div class="m4-receipt">
+            <p class="m4-receipt-shop" id="m4-receipt-shop"></p>
+            <p class="m4-receipt-sub" id="m4-receipt-sub"></p>
+            <p class="m4-receipt-order" id="m4-receipt-order"></p>
+            <ul class="m4-receipt-items" id="m4-receipt-items"></ul>
+            <p class="m4-receipt-total"><span>TOTAL</span><span id="m4-receipt-total"></span></p>
+            <p class="m4-receipt-footer" id="m4-receipt-footer"></p>
+          </div>
+
+          <p class="m4-coupons-note" id="m4-coupons-note"></p>
+          <div class="m4-coupons" id="m4-coupons"></div>
+        </div>
+      </div>
     </section>
 
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <audio id="song" loop preload="auto"></audio>
-    <script src="month4.js?v=92"></script>
-    <script src="month4-ui.js?v=92"></script>
-    <script src="lily.js?v=92"></script>
-    <script src="lily-ui.js?v=92"></script>
-    <script src="script.js?v=92"></script>
+    <script src="month4.js?v=95"></script>
+    <script src="month4-ui.js?v=95"></script>
+    <script src="lily.js?v=95"></script>
+    <script src="lily-ui.js?v=95"></script>
+    <script src="script.js?v=95"></script>
   </body>
 </html>

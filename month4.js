@@ -20,6 +20,7 @@
    ============================================================================ */
 const MONTH4 = {
   glassLabel: "Zany's order",
+  startHint: "tap the ice to start",
 
   steps: [
     {
@@ -60,6 +61,47 @@ const MONTH4 = {
     photo: "us2.jpg",
     closing: "Can't wait to make you one for real every morning 🫶",
   },
+
+
+  /* ---------- The whole letter, behind the envelope ---------- */
+  letter: {
+    button: "open your letter 💌",
+    envelope: "for my zany",
+    heading: "REPLACE ME",
+    /* One string per paragraph. The four parts above are shown first,
+       then these. */
+    body: [
+      "REPLACE ME — the long one, the bit you only say once a month.",
+    ],
+    signoff: "— Hissy",
+    photo: "us2.jpg",
+    closing: "Can't wait to make you one for real every morning 🫶",
+  },
+
+  /* ---------- The receipt, under the letter ---------- */
+  receipt: {
+    shop: "HISSY'S COFFEE",
+    subtitle: "one iced latte, made with love",
+    order: "ORDER #004",
+    items: [
+      { name: "Ice, extra", price: "0.00" },
+      { name: "Double espresso", price: "0.00" },
+      { name: "Oat milk", price: "0.00" },
+      { name: "Straw, with heart", price: "0.00" },
+      { name: "4 months of us", price: "priceless" },
+    ],
+    total: "0.00",
+    footer: "no charge, ever ❀\nserved by your Hissy",
+  },
+
+  /* ---------- Three things she can cash in ---------- */
+  coupons: [
+    { title: "REPLACE ME", detail: "REPLACE ME — what she gets." },
+    { title: "REPLACE ME", detail: "REPLACE ME." },
+    { title: "REPLACE ME", detail: "REPLACE ME." },
+  ],
+  couponsNote: "tap one to redeem it",
+  couponsStamp: "REDEEMED",
 
   song: "audio/month4.mp3",
   volume: 0.1,

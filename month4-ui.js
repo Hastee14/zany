@@ -1,6 +1,6 @@
 /* ============================================================================
-   The iced coffee: draws the glass, lets her build the drink in order, and
-   hands over a quarter of the letter each time. Content lives in month4.js.
+   The iced coffee: she builds the drink a step at a time, and each thing she
+   adds hands over a quarter of the letter. Content lives in month4.js.
    ============================================================================ */
 (function () {
   "use strict";
@@ -12,27 +12,27 @@
     return n;
   };
 
-  /* ---------------------------------------------------------------- glass */
-  // One tall tumbler, drawn so each ingredient is its own group that can be
-  // revealed on its own. The interior is a clip path, so nothing an
-  // ingredient does can spill outside the glass.  // ingredient does can spill outside the glass.
-  //
-  // The liquid sits on the bottom of the glass and the level climbs with each
-  // step: espresso to 60%, milk to 85%. Interior runs y=3 (rim) to y=266
-  // (floor), so those are y=108 and y=42.
-  const IN_TOP = 3;
-  const IN_BOT = 266;
+  // Interior of the glass runs y=3 at the rim to y=266 at the floor. The
+  // liquid group is drawn with its surface at y=0 and slid down, so the level
+  // is just a translate: empty sits below the floor, espresso at 60% full,
+  // milk at 85%.
+  const LVL_EMPTY = 272;
   const LVL_COFFEE = 108;
-  const LVL_MILK = 42;
+  const LVL_MILK = 44;
 
   const GLASS_D =
     "M-66,0 L-55,236 C-54,262 -38,272 0,272 C38,272 54,262 55,236 L66,0 Z";
   const INSIDE_D =
     "M-61,3 L-50,235 C-49,257 -35,266 0,266 C35,266 49,257 50,235 L61,3 Z";
+  // one wavelength wide enough to slide without showing its ends
+  const WAVE_D =
+    "M-200,0 C-170,-7 -140,7 -110,0 C-80,-7 -50,7 -20,0 C10,-7 40,7 70,0 " +
+    "C100,-7 130,7 160,0 C190,-7 220,7 250,0 L250,420 L-200,420 Z";
 
+  /* ---------------------------------------------------------------- glass */
   function buildGlass(label) {
     const svg = make("svg", {
-      viewBox: "-130 -72 260 390",
+      viewBox: "-135 -120 270 440",
       class: "m4-svg",
       role: "img",
       "aria-label": "A tall glass of iced coffee",
@@ -47,211 +47,291 @@
       defs.appendChild(g);
     };
 
-    defs.appendChild((() => {
-      const c = make("clipPath", { id: "m4Inside" });
-      c.appendChild(make("path", { d: INSIDE_D }));
-      return c;
-    })());
+    const clip = make("clipPath", { id: "m4Inside" });
+    clip.appendChild(make("path", { d: INSIDE_D }));
+    defs.appendChild(clip);
 
-    grad("m4Coffee", [["0%", "#7a4528"], ["40%", "#53291a"], ["100%", "#35170c"]], true);
-    grad("m4Milk", [
-      ["0%", "#f7e2c8"], ["40%", "#ecd0ad"], ["74%", "rgba(224,189,148,.62)"],
-      ["100%", "rgba(214,180,142,0)"],
-    ], true);
+    grad("m4Coffee", [["0%", "#5a2d18"], ["40%", "#40200f"], ["100%", "#2c1409"]], true);
+    grad("m4Latte", [["0%", "#d9ab7c"], ["36%", "#b9834f"], ["100%", "#6b3a1d"]], true);
     grad("m4Glass", [
-      ["0%", "rgba(255,255,255,.55)"], ["14%", "rgba(255,255,255,.10)"],
-      ["55%", "rgba(255,255,255,.05)"], ["86%", "rgba(255,255,255,.10)"],
-      ["100%", "rgba(255,255,255,.5)"],
+      ["0%", "rgba(255,255,255,.42)"], ["14%", "rgba(255,255,255,.08)"],
+      ["55%", "rgba(255,255,255,.04)"], ["86%", "rgba(255,255,255,.08)"],
+      ["100%", "rgba(255,255,255,.38)"],
     ], false);
-    grad("m4Kraft", [["0%", "#c99264"], ["50%", "#b2764c"], ["100%", "#955c38"]], true);
 
-    // the soft shadow the glass sits in
     const sh = make("radialGradient", { id: "m4Shadow" });
-    [["0%", "rgba(120,72,44,.38)"], ["70%", "rgba(120,72,44,.12)"], ["100%", "rgba(120,72,44,0)"]]
+    [["0%", "rgba(20,2,10,.5)"], ["70%", "rgba(20,2,10,.18)"], ["100%", "rgba(20,2,10,0)"]]
       .forEach(([o, c]) => sh.appendChild(make("stop", { offset: o, "stop-color": c })));
     defs.appendChild(sh);
 
     svg.appendChild(defs);
-
     const g = make("g", { class: "m4-glass" });
 
-    g.appendChild(make("ellipse", {
-      cx: 0, cy: 282, rx: 78, ry: 15, fill: "url(#m4Shadow)",
-    }));
+    g.appendChild(make("ellipse", { cx: 0, cy: 284, rx: 76, ry: 14, fill: "url(#m4Shadow)" }));
 
+    /* ---- the pourers, above the rim ---- */
+    const cup = make("g", { class: "m4-pourer m4-cup" });
+    cup.appendChild(make("path", {
+      d: "M-26,-6 L26,-6 L21,22 A10,10 0 0 1 11,30 L-11,30 A10,10 0 0 1 -21,22 Z",
+      fill: "#fdeef1", stroke: "#e892a6", "stroke-width": 3,
+    }));
+    cup.appendChild(make("path", {
+      d: "M26,2 A12,12 0 0 1 26,20", fill: "none", stroke: "#e892a6", "stroke-width": 3,
+    }));
+    cup.appendChild(make("ellipse", { cx: 0, cy: -6, rx: 26, ry: 6, fill: "#3b1c0c" }));
+    cup.setAttribute("transform", "translate(-54,-78)");
+    g.appendChild(cup);
+
+    const jug = make("g", { class: "m4-pourer m4-jug" });
+    jug.appendChild(make("path", {
+      d: "M-22,-8 L18,-8 L26,2 L14,30 A8,8 0 0 1 6,36 L-14,36 A8,8 0 0 1 -22,28 Z",
+      fill: "#fdeef1", stroke: "#e892a6", "stroke-width": 3,
+    }));
+    jug.appendChild(make("path", {
+      d: "M-22,2 A11,11 0 0 0 -22,22", fill: "none", stroke: "#e892a6", "stroke-width": 3,
+    }));
+    jug.appendChild(make("ellipse", { cx: -2, cy: -8, rx: 20, ry: 5, fill: "#fffdf9" }));
+    jug.setAttribute("transform", "translate(-54,-78)");
+    g.appendChild(jug);
+
+    // the streams they pour
+    const stream = make("g", { class: "m4-stream" });
+    stream.appendChild(make("path", {
+      d: "M-30,-48 C-22,-16 -14,-8 -10,14", class: "m4-stream-coffee",
+      stroke: "#3b1c0c", "stroke-width": 7, "stroke-linecap": "round", fill: "none",
+    }));
+    stream.appendChild(make("path", {
+      d: "M-30,-48 C-22,-16 -14,-8 -10,14", class: "m4-stream-milk",
+      stroke: "#fffaf2", "stroke-width": 7, "stroke-linecap": "round", fill: "none",
+    }));
+    g.appendChild(stream);
+
+    /* ---- what's in the glass ---- */
     const inside = make("g", { "clip-path": "url(#m4Inside)" });
 
-    // --- espresso: dark, from the floor up to 60% ---
-    const coffeeG = make("g", { class: "m4-coffee" });
-    coffeeG.appendChild(make("rect", {
-      x: -70, y: LVL_COFFEE, width: 140, height: IN_BOT - LVL_COFFEE + 6,
-      fill: "url(#m4Coffee)",
-    }));
-    inside.appendChild(coffeeG);
+    // the liquid: a wavy surface with the body hanging beneath it
+    const liquid = make("g", { class: "m4-liquid" });
+    const coffee = make("g", { class: "m4-fill m4-fill-coffee" });
+    coffee.appendChild(make("path", { d: WAVE_D, fill: "url(#m4Coffee)", class: "m4-wave" }));
+    liquid.appendChild(coffee);
+    const latte = make("g", { class: "m4-fill m4-fill-latte" });
+    latte.appendChild(make("path", { d: WAVE_D, fill: "url(#m4Latte)", class: "m4-wave m4-wave-2" }));
+    liquid.appendChild(latte);
+    inside.appendChild(liquid);
 
-    // --- milk: tops it up to 85% and marbles down into the coffee ---
-    const milkG = make("g", { class: "m4-milk" });
-    milkG.appendChild(make("rect", {
-      x: -70, y: LVL_MILK, width: 140, height: 132, fill: "url(#m4Milk)",
-    }));
+    // milk blooming down through it
+    const bloom = make("g", { class: "m4-bloom" });
     [
-      ["M-70,100 C-44,84 -16,120 12,100 C40,80 58,112 70,96 L70,126 L-70,126 Z", 0.42, 0],
-      ["M-70,126 C-46,112 -18,146 10,126 C38,106 58,136 70,122 L70,150 L-70,150 Z", 0.24, 0.7],
-      ["M-70,150 C-48,138 -20,166 8,150 C36,134 56,158 70,146 L70,170 L-70,170 Z", 0.13, 1.4],
-    ].forEach(([d, op, delay]) => {
-      const sw = make("path", { d: d, fill: "#f7e6d1", opacity: op, class: "m4-swirl" });
-      sw.style.animationDelay = delay + "s";
-      milkG.appendChild(sw);
+      [-18, 24, 1.0, 0], [16, 40, 0.8, 0.35], [-4, 64, 1.15, 0.7],
+      [26, 86, 0.72, 1.05], [-28, 100, 0.9, 1.4],
+    ].forEach(([x, y, sc, d]) => {
+      const b = make("g", { class: "m4-cloud", transform: "translate(" + x + "," + y + ")" });
+      b.style.animationDelay = d + "s";
+      b.appendChild(make("path", {
+        d: "M-30,0 C-30,-16 -12,-24 0,-16 C12,-26 32,-18 30,0 C32,16 10,22 0,14 C-12,22 -32,16 -30,0 Z",
+        fill: "#fff3e2", transform: "scale(" + sc + ")",
+      }));
+      bloom.appendChild(b);
     });
-    // the line where milk meets coffee
-    milkG.appendChild(make("rect", {
-      x: -70, y: LVL_MILK, width: 140, height: 4, fill: "#fff6ea", opacity: 0.55,
-    }));
-    inside.appendChild(milkG);
+    inside.appendChild(bloom);
 
-    // --- ice: resting on the floor, then floating once there's liquid ---
+    // ice, resting on the floor then floating
     const iceG = make("g", { class: "m4-ice" });
     [
-      [-26, 154, -13, 1.0], [22, 140, 12, 0.9], [-4, 196, 8, 1.08],
-      [30, 206, -10, 0.84], [-30, 232, 15, 0.95], [6, 250, -7, 0.88],
+      [-26, 196, -13, 1.0], [22, 182, 12, 0.9], [-4, 226, 8, 1.06],
+      [30, 236, -10, 0.84], [-30, 252, 15, 0.94], [6, 258, -7, 0.88],
     ].forEach(([x, y, rot, sc], i) => {
       const cube = make("g", { class: "m4-cube" });
-      cube.style.animationDelay = (i * 0.1) + "s";
+      cube.style.animationDelay = (i * 0.13) + "s";
       const inner = make("g", {
         transform: "translate(" + x + "," + y + ") rotate(" + rot + ") scale(" + sc + ")",
       });
       inner.appendChild(make("rect", {
         x: -18, y: -18, width: 36, height: 36, rx: 9,
-        fill: "rgba(255,255,255,.55)", stroke: "rgba(255,255,255,.9)", "stroke-width": 1.8,
+        fill: "rgba(255,255,255,.52)", stroke: "rgba(255,255,255,.88)", "stroke-width": 1.8,
       }));
       inner.appendChild(make("rect", {
         x: -12, y: -12, width: 14, height: 5, rx: 2.5, fill: "rgba(255,255,255,.95)",
       }));
       inner.appendChild(make("rect", {
-        x: -12, y: -3, width: 7, height: 5, rx: 2.5, fill: "rgba(255,255,255,.7)",
+        x: -12, y: -3, width: 7, height: 5, rx: 2.5, fill: "rgba(255,255,255,.68)",
       }));
       cube.appendChild(inner);
       iceG.appendChild(cube);
     });
     inside.appendChild(iceG);
 
+    // the ring the straw makes going in
+    const ripple = make("g", { class: "m4-ripple" });
+    [0, 0.22].forEach((d, i) => {
+      const r = make("ellipse", { cx: 2, cy: 50, rx: 10, ry: 3.4, fill: "none",
+        stroke: "rgba(255,255,255,.85)", "stroke-width": 2, class: "m4-ring" });
+      r.style.animationDelay = d + "s";
+      ripple.appendChild(r);
+    });
+    inside.appendChild(ripple);
+
     g.appendChild(inside);
 
-    // --- the glass itself ---
+    /* ---- the glass itself ---- */
     g.appendChild(make("path", {
       d: GLASS_D, fill: "url(#m4Glass)",
-      stroke: "rgba(255,255,255,.8)", "stroke-width": 3.4, "stroke-linejoin": "round",
+      stroke: "rgba(255,255,255,.72)", "stroke-width": 3.4, "stroke-linejoin": "round",
     }));
     g.appendChild(make("ellipse", {
       cx: 0, cy: 0, rx: 66, ry: 11,
-      fill: "rgba(255,255,255,.26)", stroke: "rgba(255,255,255,.85)", "stroke-width": 3.4,
-    }));
-
-    // shine down the left
-    g.appendChild(make("path", {
-      d: "M-47,22 L-40,206", stroke: "rgba(255,255,255,.62)", "stroke-width": 9,
-      "stroke-linecap": "round", fill: "none",
+      fill: "rgba(255,255,255,.18)", stroke: "rgba(255,255,255,.8)", "stroke-width": 3.4,
     }));
     g.appendChild(make("path", {
-      d: "M-33,30 L-29,120", stroke: "rgba(255,255,255,.3)", "stroke-width": 4,
+      d: "M-47,22 L-40,206", stroke: "rgba(255,255,255,.5)", "stroke-width": 9,
       "stroke-linecap": "round", fill: "none",
     }));
 
-    // condensation
-    [
-      [-40, 76, 3.4], [-24, 128, 2.4], [-44, 172, 2.8], [36, 60, 2.6],
-      [46, 118, 3.2], [30, 178, 2.2], [-14, 224, 2.6], [42, 220, 2.4],
-      [12, 92, 2.2], [-50, 112, 2.0],
-    ].forEach(([cx, cy, r], i) => {
-      const drop = make("ellipse", {
-        cx: cx, cy: cy, rx: r, ry: r * 1.3,
-        fill: "rgba(255,255,255,.55)", class: "m4-drop",
+    // droplets that slide down the outside at the end
+    const dew = make("g", { class: "m4-dew" });
+    [[-38, 60], [34, 84], [-46, 130], [42, 150], [-20, 104], [26, 42]]
+      .forEach(([x, y], i) => {
+        const d = make("ellipse", { cx: x, cy: y, rx: 3.2, ry: 4.4,
+          fill: "rgba(255,255,255,.7)", class: "m4-bead" });
+        d.style.animationDelay = (i * 1.3) + "s";
+        dew.appendChild(d);
       });
-      drop.style.animationDelay = (i * 0.7) + "s";
-      g.appendChild(drop);
-    });
+    g.appendChild(dew);
 
-    // --- straw: angled, under the sticker, clear of every bit of text ---
+    /* ---- straw, with the heart fixed to its top ---- */
     const strawG = make("g", { class: "m4-straw" });
     strawG.appendChild(make("path", {
-      d: "M-36,-52 L5,202", stroke: "#e07f9f", "stroke-width": 15,
+      d: "M-34,-66 L2,196", stroke: "#e07f9f", "stroke-width": 14,
       "stroke-linecap": "round", fill: "none",
     }));
     strawG.appendChild(make("path", {
-      d: "M-36,-52 L5,202", stroke: "#fff1f5", "stroke-width": 6,
-      "stroke-linecap": "round", fill: "none", "stroke-dasharray": "15 18", opacity: 0.85,
+      d: "M-34,-66 L2,196", stroke: "#fff1f5", "stroke-width": 5.5,
+      "stroke-linecap": "round", fill: "none", "stroke-dasharray": "14 17", opacity: 0.85,
     }));
-    strawG.appendChild(make("path", {
+    // the heart rides on the straw's top end: its own group holds the
+    // position, and only the inner path is animated, so a CSS transform
+    // can't knock it off the straw
+    const heartAt = make("g", { transform: "translate(-34,-80)" });
+    const heart = make("path", {
       d: "M0,-6 C-8,-16 -20,-14 -20,-4 C-20,6 -8,11 0,18 C8,11 20,6 20,-4 C20,-14 8,-16 0,-6 Z",
-      fill: "#d4486a", transform: "translate(-36,-64) scale(.7)", class: "m4-straw-heart",
-    }));
+      fill: "#d4486a", class: "m4-straw-heart", transform: "scale(.72)",
+    });
+    heartAt.appendChild(heart);
+    strawG.appendChild(heartAt);
     g.appendChild(strawG);
 
-    // --- the sticker, tilted, top right, over nothing else ---
-    const tag = make("g", { class: "m4-label", transform: "rotate(7 36 34)" });
-    tag.appendChild(make("rect", {
-      x: 6, y: 17, width: 60, height: 32, rx: 7,
-      fill: "#fdf3e6", stroke: "#c98f63", "stroke-width": 1.8,
+    /* ---- the tag, hanging from the rim ---- */
+    const tag = make("g", { class: "m4-tag" });
+    tag.appendChild(make("path", {
+      d: "M48,2 C58,10 60,20 58,28", stroke: "#e892a6", "stroke-width": 2.2, fill: "none",
     }));
+    const card = make("g", { transform: "rotate(6 92 46)" });
+    card.appendChild(make("path", {
+      d: "M58,30 L128,30 L128,62 L58,62 Z", fill: "#fdeef1",
+      stroke: "#e892a6", "stroke-width": 2,
+    }));
+    card.appendChild(make("circle", { cx: 64, cy: 36, r: 2.4, fill: "#e892a6" }));
     const tx = make("text", {
-      x: 36, y: 38, "text-anchor": "middle", "font-size": 13, fill: "#8a4b2a",
+      x: 94, y: 51, "text-anchor": "middle", "font-size": 13, fill: "#8a3250",
     });
     tx.textContent = label || "";
-    tag.appendChild(tx);
+    card.appendChild(tx);
+    tag.appendChild(card);
     g.appendChild(tag);
-
-    // --- the kraft band, at the finale: thin, low, over as little as it can be ---
-    const sleeve = make("g", { class: "m4-band" });
-    sleeve.appendChild(make("path", {
-      d: "M-55,210 L55,210 L52,252 L-52,252 Z", fill: "url(#m4Kraft)",
-    }));
-    sleeve.appendChild(make("path", {
-      d: "M-55,210 L55,210", stroke: "rgba(255,246,236,.45)", "stroke-width": 2, fill: "none",
-    }));
-    const st = make("text", {
-      x: 0, y: 228, "text-anchor": "middle", "font-size": 12.5, fill: "#fff6ec",
-      class: "m4-band-text",
-    });
-    st.textContent = "Happy 4 Months,";
-    sleeve.appendChild(st);
-    const st2 = make("text", {
-      x: 0, y: 244, "text-anchor": "middle", "font-size": 12.5, fill: "#fff6ec",
-      class: "m4-band-text",
-    });
-    st2.textContent = "baby 🫶";
-    sleeve.appendChild(st2);
-    g.appendChild(sleeve);
 
     svg.appendChild(g);
     return svg;
   }
 
   /* ---------------------------------------------------------------- icons */
-  // Drawn rather than typed: emoji look different on every device and don't
-  // match anything else on the page.
   const ICONS = {
-    ice: '<rect x="4" y="7" width="12" height="12" rx="3" fill="#cfe8f5" stroke="#8fc3de" stroke-width="1.4"/>' +
-         '<rect x="6.5" y="9.5" width="4" height="2" rx="1" fill="#fff"/>' +
-         '<rect x="11" y="3" width="9" height="9" rx="2.5" fill="#e6f4fb" stroke="#8fc3de" stroke-width="1.4"/>' +
-         '<rect x="13" y="5" width="3" height="1.6" rx=".8" fill="#fff"/>',
-    espresso: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#8a4b2a"/>' +
-              '<path d="M5 10h10v2.5H5z" fill="#c98f63" opacity=".5"/>' +
-              '<path d="M16 10.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="#8a4b2a" stroke-width="1.6"/>' +
-              '<path d="M3 20h14" stroke="#8a4b2a" stroke-width="1.8" stroke-linecap="round"/>' +
-              '<path d="M8 6c0-1 1-1.4 1-2.4M11.5 6c0-1 1-1.4 1-2.4" stroke="#c9a68d" stroke-width="1.4" stroke-linecap="round" fill="none"/>',
-    milk: '<path d="M8.5 2h3v2.2l2.6 3.2V20a1.6 1.6 0 0 1-1.6 1.6H7.5A1.6 1.6 0 0 1 5.9 20V7.4L8.5 4.2z" fill="#fdfbf6" stroke="#bda98f" stroke-width="1.4"/>' +
-          '<path d="M6 12.4h8.1V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" fill="#eef4f8"/>' +
-          '<rect x="8.2" y="1" width="3.6" height="2" rx=".8" fill="#e58aa6"/>',
-    straw: '<path d="M6 7h12l-1.3 12.6a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8z" fill="#f6e2d2" stroke="#bda98f" stroke-width="1.3"/>' +
-           '<path d="M6.6 12h10.8l-.8 7.6a2 2 0 0 1-2 1.8H9.4a2 2 0 0 1-2-1.8z" fill="#8a4b2a" opacity=".75"/>' +
-           '<path d="M14.5 2.5L11 11" stroke="#e07f9f" stroke-width="2.4" stroke-linecap="round"/>' +
-           '<path d="M14.5 2.2c-.7-1-2-.8-2 .3 0 1 1.2 1.6 2 2.3.8-.7 2-1.3 2-2.3 0-1.1-1.3-1.3-2-.3z" fill="#d4486a"/>',
+    ice: '<rect x="3.5" y="8" width="11" height="11" rx="3" fill="#f3dde3" stroke="#c9718d" stroke-width="1.4"/>' +
+         '<rect x="6" y="10.5" width="4" height="1.8" rx=".9" fill="#fff"/>' +
+         '<rect x="11" y="3.5" width="9.5" height="9.5" rx="2.6" fill="#fdeef1" stroke="#c9718d" stroke-width="1.4"/>' +
+         '<rect x="13.2" y="5.6" width="3.2" height="1.6" rx=".8" fill="#fff"/>',
+    espresso: '<path d="M4 9.5h11v4.8a4.8 4.8 0 0 1-4.8 4.8H8.8A4.8 4.8 0 0 1 4 14.3z" fill="#8a3250"/>' +
+              '<path d="M5 10.6h9v2.2H5z" fill="#e892a6" opacity=".45"/>' +
+              '<path d="M15 11h2a2.4 2.4 0 0 1 0 4.8h-2" fill="none" stroke="#8a3250" stroke-width="1.6"/>' +
+              '<path d="M3 20.4h13.5" stroke="#8a3250" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M7.6 6.6c0-1 1-1.4 1-2.4M11 6.6c0-1 1-1.4 1-2.4" stroke="#c9718d" stroke-width="1.4" stroke-linecap="round" fill="none"/>',
+    milk: '<path d="M8.6 2.6h3v2.1l2.5 3.1V20a1.6 1.6 0 0 1-1.6 1.6H7.7A1.6 1.6 0 0 1 6.1 20V7.8z" fill="#fdeef1" stroke="#c9718d" stroke-width="1.4"/>' +
+          '<path d="M6.2 12.6h7.9V20a1 1 0 0 1-1 1H7.2a1 1 0 0 1-1-1z" fill="#f6dbe2"/>' +
+          '<rect x="8.3" y="1.4" width="3.6" height="2" rx=".8" fill="#e892a6"/>',
+    straw: '<path d="M6 7.4h12l-1.3 12.4a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8z" fill="#fdeef1" stroke="#c9718d" stroke-width="1.3"/>' +
+           '<path d="M6.7 12.4h10.6l-.8 7.4a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8z" fill="#8a3250" opacity=".7"/>' +
+           '<path d="M14.6 2.8L11.2 11" stroke="#e07f9f" stroke-width="2.4" stroke-linecap="round"/>' +
+           '<path d="M14.6 2.4c-.7-1-2-.8-2 .3 0 1 1.2 1.6 2 2.3.8-.7 2-1.3 2-2.3 0-1.1-1.3-1.3-2-.3z" fill="#d4486a"/>',
   };
 
   function stepIcon(name) {
     const svg = make("svg", { viewBox: "0 0 24 24", class: "m4-step-icon", "aria-hidden": "true" });
     svg.innerHTML = ICONS[name] || "";
     return svg;
+  }
+
+  /* ---------------------------------------------------------------- sound */
+  // Synthesised rather than shipped: a clink and a pour cost nothing to
+  // download and can't go missing.
+  let actx = null;
+  const muted = () => {
+    const t = document.getElementById("music-toggle");
+    return !!(t && t.classList.contains("is-muted"));
+  };
+
+  function ctx() {
+    if (actx) return actx;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+    } catch (e) {
+      return null;
+    }
+    return actx;
+  }
+
+  function clink(when) {
+    if (muted()) return;
+    const c = ctx();
+    if (!c) return;
+    if (c.state === "suspended") c.resume().catch(() => { });
+    const t = c.currentTime + (when || 0);
+    const osc = c.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(1500 + Math.random() * 900, t);
+    osc.frequency.exponentialRampToValueAtTime(700, t + 0.1);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    osc.connect(gain).connect(c.destination);
+    osc.start(t);
+    osc.stop(t + 0.25);
+  }
+
+  function pourSound(dur) {
+    if (muted()) return;
+    const c = ctx();
+    if (!c) return;
+    if (c.state === "suspended") c.resume().catch(() => { });
+    const t = c.currentTime;
+    const len = Math.max(0.4, dur || 2);
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) {
+      const p = i / ch.length;
+      ch[i] = (Math.random() * 2 - 1) * Math.min(1, p * 8) * Math.min(1, (1 - p) * 6);
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const band = c.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 900;
+    band.Q.value = 0.8;
+    const gain = c.createGain();
+    gain.gain.value = 0.05;
+    src.connect(band).connect(gain).connect(c.destination);
+    src.start(t);
   }
 
   /* ----------------------------------------------------------------- page */
@@ -262,50 +342,46 @@
     scene.dataset.ready = "1";
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (id) => document.getElementById(id);
 
-    const stage = document.getElementById("m4-stage");
-    const stepsEl = document.getElementById("m4-steps");
-    const hintEl = document.getElementById("m4-hint");
-    const finaleEl = document.getElementById("m4-finale");
+    const stage = $("m4-stage");
+    const stepsEl = $("m4-steps");
+    const hintEl = $("m4-hint");
+    const crownEl = $("m4-crown");
+    const openBtn = $("m4-open");
 
-    const cardEl = document.getElementById("m4-card");
-    const cardCount = document.getElementById("m4-card-count");
-    const cardTitle = document.getElementById("m4-card-title");
-    const cardPhoto = document.getElementById("m4-card-photo");
-    const cardImg = document.getElementById("m4-card-img");
-    const cardMissing = document.getElementById("m4-card-missing");
-    const cardText = document.getElementById("m4-card-text");
-    const cardClose = document.getElementById("m4-card-close");
-
-    // soft things drifting behind, so the page has some life in it
-    const drift = document.getElementById("m4-drift");
-    if (drift && !drift.childElementCount) {
-      const BEAN = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="#9c6239" transform="rotate(-24 12 12)"/><path d="M12 3c-2.5 4-2.5 14 0 18" stroke="#6d3f21" stroke-width="1.6" fill="none" transform="rotate(-24 12 12)"/></svg>';
-      const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.6 12c-2.1 4.3-9.6 9-9.6 9z" fill="#e58aa6"/></svg>';
-      [
-        [6, 14, 17, 0, 1.0], [88, 22, 21, 1.4, 1.1], [14, 70, 13, 2.6, 0.9],
-        [91, 66, 15, 3.4, 1.0], [4, 44, 11, 4.6, 0.8], [93, 42, 12, 5.6, 0.85],
-        [78, 8, 10, 6.4, 0.75], [20, 90, 12, 7.2, 0.8],
-      ].forEach(([left, top, size, delay, dur], i) => {
-        const b = document.createElement("span");
-        b.className = "m4-float";
-        b.innerHTML = i % 3 === 2 ? HEART : BEAN;
-        b.style.left = left + "%";
-        b.style.top = top + "%";
-        b.style.width = size + "px";
-        b.style.animationDelay = delay + "s";
-        b.style.animationDuration = (9 + dur * 3) + "s";
-        drift.appendChild(b);
-      });
-    }
+    const cardEl = $("m4-card");
+    const cardCount = $("m4-card-count");
+    const cardTitle = $("m4-card-title");
+    const cardPhoto = $("m4-card-photo");
+    const cardImg = $("m4-card-img");
+    const cardMissing = $("m4-card-missing");
+    const cardText = $("m4-card-text");
+    const cardClose = $("m4-card-close");
 
     const steps = MONTH4.steps || [];
     const svg = buildGlass(MONTH4.glassLabel);
-    stage.appendChild(svg);
+    stage.insertBefore(svg, stage.firstChild);
+
+    // The level and the ice lift are set here rather than left to the
+    // stylesheet: an inline transform always wins, so there is no cascade to
+    // lose an argument with, and the CSS transition still does the animating.
+    const liquidEl = svg.querySelector(".m4-liquid");
+    const iceEl = svg.querySelector(".m4-ice");
+    const LEVELS = { start: LVL_EMPTY, espresso: LVL_COFFEE, milk: LVL_MILK };
+    const ICE_LIFT = { start: 0, espresso: -54, milk: -96 };
+
+    function setLevel(key) {
+      if (liquidEl) liquidEl.style.transform = "translateY(" + LEVELS[key] + "px)";
+      if (iceEl) iceEl.style.transform = "translateY(" + ICE_LIFT[key] + "px)";
+    }
+    setLevel("start");
 
     let done = 0;
     let busy = false;
     let musicStarted = false;
+
+    hintEl.textContent = MONTH4.startHint || "";
 
     function wirePhoto(img, missing, src) {
       if (!src) return false;
@@ -320,6 +396,7 @@
       return true;
     }
 
+    /* ---- the note after each step ---- */
     function showCard(i) {
       const s = steps[i];
       if (!s) return;
@@ -327,7 +404,6 @@
       cardTitle.textContent = s.title || "";
       cardText.textContent = s.letter || "";
       cardPhoto.hidden = !wirePhoto(cardImg, cardMissing, s.photo);
-      // a tilt that stays the same for a given part
       const r = Math.sin((i + 1) * 12.9898) * 43758.5453;
       cardPhoto.style.setProperty("--tilt", ((r - Math.floor(r)) * 2 - 1) * 3.2 + "deg");
       cardEl.hidden = false;
@@ -344,48 +420,57 @@
     }
 
     cardClose.addEventListener("click", hideCard);
-    cardEl.addEventListener("click", (e) => {
-      if (e.target === cardEl) hideCard();
-    });
+    cardEl.addEventListener("click", (e) => { if (e.target === cardEl) hideCard(); });
     document.addEventListener("keydown", (e) => {
       if (!scene.classList.contains("is-active")) return;
-      if (e.key === "Escape" && !cardEl.hidden) hideCard();
+      if (e.key !== "Escape") return;
+      if (!cardEl.hidden) hideCard();
     });
 
-    // The drink is built in order, so only the next thing is live.
     function paintSteps() {
       [...stepsEl.children].forEach((btn, i) => {
-        const state = i < done ? "done" : i === done ? "next" : "later";
-        btn.dataset.state = state;
-        btn.disabled = state !== "next";
+        btn.dataset.state = i < done ? "done" : i === done ? "next" : "later";
+        btn.disabled = i !== done;
       });
-      hintEl.textContent = done < steps.length
-        ? "add the " + (steps[done].name || "next bit")
-        : "";
-      hintEl.hidden = done >= steps.length;
+      if (done < steps.length) {
+        hintEl.textContent = done === 0
+          ? (MONTH4.startHint || "")
+          : "add the " + (steps[done].name || "next bit");
+        hintEl.hidden = false;
+      } else {
+        hintEl.hidden = true;
+      }
     }
+
+    // how long each ingredient takes before its note opens
+    const TIMING = { ice: 1500, espresso: 2500, milk: 2300, straw: 1200 };
 
     function add(i) {
       if (busy || i !== done) return;
       busy = true;
 
-      // Browsers won't start audio before she touches something, so the
-      // first ingredient is the moment to begin.
       if (!musicStarted && MONTH4.song && typeof window.startMusic === "function") {
         musicStarted = true;
         window.startMusic(MONTH4.song, 0, MONTH4.volume);
       }
 
-      svg.classList.add("has-" + (steps[i].name || i));
+      const name = steps[i].name;
+      svg.classList.add("has-" + name);
+      if (LEVELS[name] !== undefined) setLevel(name);
       done = i + 1;
       paintSteps();
 
-      // let the pour play before the letter covers it
-      const wait = reduce ? 0 : 950;
+      if (!reduce) {
+        if (name === "ice") for (let k = 0; k < 6; k++) clink(0.13 * k + 0.35);
+        if (name === "espresso") pourSound(2.2);
+        if (name === "milk") pourSound(1.9);
+        if (name === "straw") clink(0.35);
+      }
+
       setTimeout(() => {
         showCard(i);
         busy = false;
-      }, wait);
+      }, reduce ? 0 : (TIMING[name] || 1200));
     }
 
     steps.forEach((s, i) => {
@@ -402,43 +487,132 @@
       stepsEl.appendChild(btn);
     });
 
-    /* ---------------------------------------------------------- the end */
+    /* ---- the drink is done ---- */
     function finish() {
-      if (finaleEl.dataset.shown === "1") return;
-      finaleEl.dataset.shown = "1";
-
+      if (scene.dataset.finished === "1") return;
+      scene.dataset.finished = "1";
       svg.classList.add("is-finished");
-
-      const f = MONTH4.finale || {};
-      const bandLines = svg.querySelectorAll(".m4-band-text");
-      const words = (f.sleeve || "").split(",");
-      if (bandLines.length === 2) {
-        bandLines[0].textContent = (words[0] || "").trim() + (words.length > 1 ? "," : "");
-        bandLines[1].textContent = words.slice(1).join(",").trim();
-      }
-      svg.classList.add("has-band");
-
-      document.getElementById("m4-finale-message").textContent = f.message || "";
-
-      const body = document.getElementById("m4-finale-letter");
-      body.textContent = "";
-      steps.forEach((s) => {
-        const p = document.createElement("p");
-        p.textContent = s.letter || "";
-        body.appendChild(p);
-      });
-
-      const fImg = document.getElementById("m4-finale-img");
-      const fMiss = document.getElementById("m4-finale-missing");
-      document.getElementById("m4-finale-photo").hidden = !wirePhoto(fImg, fMiss, f.photo);
-      document.getElementById("m4-finale-closing").textContent = f.closing || "";
-
-      finaleEl.hidden = false;
-      requestAnimationFrame(() => finaleEl.classList.add("is-in"));
-      setTimeout(() => {
-        finaleEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      }, reduce ? 0 : 420);
+      crownEl.textContent = (MONTH4.finale && MONTH4.finale.sleeve) || "";
+      crownEl.hidden = false;
+      requestAnimationFrame(() => crownEl.classList.add("is-in"));
+      openBtn.textContent = (MONTH4.letter && MONTH4.letter.button) || "open your letter";
+      openBtn.hidden = false;
+      requestAnimationFrame(() => openBtn.classList.add("is-in"));
+      floatHearts();
     }
+
+    function floatHearts() {
+      const wrap = $("m4-hearts");
+      if (!wrap || wrap.childElementCount) return;
+      for (let i = 0; i < 9; i++) {
+        const h = document.createElement("span");
+        h.className = "m4-heart";
+        h.style.left = (6 + Math.random() * 88) + "%";
+        h.style.animationDelay = (Math.random() * 7).toFixed(2) + "s";
+        h.style.animationDuration = (9 + Math.random() * 7).toFixed(2) + "s";
+        h.style.setProperty("--s", (0.55 + Math.random() * 0.8).toFixed(2));
+        wrap.appendChild(h);
+      }
+    }
+
+    /* ---- the letter, behind the envelope ---- */
+    const letterEl = $("m4-letter");
+    const L = MONTH4.letter || {};
+
+    openBtn.addEventListener("click", () => {
+      $("m4-env-text").textContent = L.envelope || "";
+      letterEl.hidden = false;
+      requestAnimationFrame(() => letterEl.classList.add("is-open"));
+      setTimeout(() => letterEl.classList.add("is-unsealed"), reduce ? 0 : 700);
+      setTimeout(() => letterEl.classList.add("is-unfolded"), reduce ? 0 : 1500);
+    });
+
+    $("m4-letter-close").addEventListener("click", () => {
+      letterEl.classList.remove("is-open", "is-unsealed", "is-unfolded");
+      setTimeout(() => { letterEl.hidden = true; }, reduce ? 0 : 320);
+    });
+
+    $("m4-letter-heading").textContent = L.heading || "";
+    const lb = $("m4-letter-body");
+    steps.forEach((s) => {
+      const p = document.createElement("p");
+      p.textContent = s.letter || "";
+      lb.appendChild(p);
+    });
+    (L.body || []).forEach((t) => {
+      const p = document.createElement("p");
+      p.textContent = t;
+      lb.appendChild(p);
+    });
+    $("m4-letter-sign").textContent = L.signoff || "";
+    $("m4-letter-photo").hidden = !wirePhoto($("m4-letter-img"), $("m4-letter-missing"), L.photo);
+    $("m4-letter-closing").textContent = L.closing || "";
+
+    /* ---- receipt ---- */
+    const R = MONTH4.receipt || {};
+    $("m4-receipt-shop").textContent = R.shop || "";
+    $("m4-receipt-sub").textContent = R.subtitle || "";
+    $("m4-receipt-order").textContent = R.order || "";
+    const rows = $("m4-receipt-items");
+    (R.items || []).forEach((it) => {
+      const li = document.createElement("li");
+      const n = document.createElement("span");
+      n.textContent = it.name;
+      const p = document.createElement("span");
+      p.textContent = it.price;
+      li.appendChild(n);
+      li.appendChild(p);
+      rows.appendChild(li);
+    });
+    $("m4-receipt-total").textContent = R.total || "";
+    $("m4-receipt-footer").textContent = R.footer || "";
+
+    /* ---- coupons, remembered between visits ---- */
+    const KEY = "zany-m4-coupons";
+    let redeemed = {};
+    try {
+      redeemed = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+    } catch (e) {
+      redeemed = {}; // private window, blocked storage -- just start fresh
+    }
+
+    function remember() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(redeemed));
+      } catch (e) {
+        /* nothing to do; the page still works for this visit */
+      }
+    }
+
+    $("m4-coupons-note").textContent = MONTH4.couponsNote || "";
+    const cwrap = $("m4-coupons");
+    (MONTH4.coupons || []).forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "m4-coupon";
+      b.innerHTML =
+        '<span class="m4-coupon-edge" aria-hidden="true"></span>' +
+        '<span class="m4-coupon-body"></span>' +
+        '<span class="m4-coupon-stamp" aria-hidden="true"></span>';
+      b.querySelector(".m4-coupon-body").innerHTML = "";
+      const t = document.createElement("strong");
+      t.textContent = c.title || "";
+      const d = document.createElement("span");
+      d.textContent = c.detail || "";
+      b.querySelector(".m4-coupon-body").appendChild(t);
+      b.querySelector(".m4-coupon-body").appendChild(d);
+      b.querySelector(".m4-coupon-stamp").textContent = MONTH4.couponsStamp || "REDEEMED";
+
+      if (redeemed[i]) b.classList.add("is-used");
+      b.addEventListener("click", () => {
+        if (b.classList.contains("is-used")) return;
+        b.classList.add("is-used", "is-stamping");
+        redeemed[i] = true;
+        remember();
+        if (!reduce) clink(0);
+      });
+      cwrap.appendChild(b);
+    });
 
     paintSteps();
   }
