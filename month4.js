@@ -12,10 +12,11 @@
    change the `photo` lines; one that isn't there yet shows a label saying
    which file is missing. Leave `photo` as "" for a part with no picture.
 
-   MUSIC: put your mp3 at audio/month4.mp3. It starts when she taps the
-   first ingredient, because browsers won't play it sooner. Until the file
-   exists the page is simply quiet. `volume` is 0 to 1 and runs through a
-   gain node, so it works on her phone as well as a laptop.
+   MUSIC: Alfaaz, as song4.m4a. It starts when she taps the first
+   ingredient, because browsers won't play it sooner. `volume` is 0 to 1 and
+   runs through a gain node -- iOS ignores an audio element's own volume, so
+   the gain is the only thing that actually works on her phone. Nudge this
+   one number if it isn't right.
    ============================================================================ */
 const MONTH4 = {
   glassLabel: "Zany's order",
@@ -111,6 +112,6 @@ const MONTH4 = {
     footer: "no charge, ever ❀\nserved by your Hissy",
   },
 
-  song: "audio/month4.mp3",
-  volume: 0.1,
+  song: "song4.m4a",
+  volume: 0.06,
 };
