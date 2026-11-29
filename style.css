@@ -3217,39 +3217,6 @@ svg.m4-step-icon {
     text-align: center;
 }
 
-.m4-recipe-items {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.m4-recipe-items li {
-    position: relative;
-    margin: 0 0 9px;
-    padding-left: 20px;
-    font-family: "Caveat", cursive;
-    font-size: clamp(18px, 4.2vw, 22px);
-    line-height: 1.4;
-    color: var(--m4-ink);
-}
-
-.m4-recipe-items li::before {
-    content: "–";
-    position: absolute;
-    left: 2px;
-    color: var(--m4-rose);
-}
-
-.m4-recipe-makes {
-    margin: 16px 0 0;
-    padding-top: 12px;
-    border-top: 1px dashed var(--m4-rose);
-    font-family: "Caveat", cursive;
-    font-size: clamp(18px, 4.2vw, 22px);
-    text-align: center;
-    color: var(--m4-deep);
-}
-
 /* ---------- January ---------- */
 .m4-todo-items { margin: 0; padding: 0; list-style: none; }
 .m4-todo-items li { margin: 0 0 6px; }
@@ -3328,3 +3295,73 @@ svg.m4-step-icon {
 @media (prefers-reduced-motion: reduce) {
     .m4-midswirl, .m4-foam, .m4-tick-pop { animation: none; }
 }
+
+/* ---------- The four parts, above the letter ---------- */
+.m4-ingredients { margin: 0 0 clamp(26px, 5vw, 38px); }
+
+.m4-ing-title {
+    margin: 0 0 16px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(16px, 3.8vw, 20px);
+    color: var(--m4-soft);
+    text-align: center;
+}
+
+.m4-ing-list { display: flex; flex-direction: column; gap: 12px; }
+
+.m4-ing {
+    padding: 16px 18px;
+    background: #fff7f9;
+    border: 2px solid rgba(201, 113, 141, 0.4);
+    border-radius: 14px;
+    text-align: left;
+}
+
+.m4-ing svg.m4-step-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    vertical-align: -6px;
+}
+
+.m4-ing-name {
+    display: inline-block;
+    margin: 0 0 0 8px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(14px, 3.4vw, 17px);
+    color: var(--m4-deep);
+}
+
+.m4-ing-text {
+    margin: 9px 0 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(17px, 3.9vw, 21px);
+    line-height: 1.45;
+    color: var(--m4-ink);
+}
+
+/* clear space, then the letter */
+.m4-divider {
+    width: 60%;
+    margin: 0 auto clamp(30px, 6vw, 46px);
+    border: none;
+    border-top: 2px dashed rgba(201, 113, 141, 0.5);
+}
+
+/* ---------- The letter itself ---------- */
+.m4-letter-heading { text-align: left; margin-bottom: 18px; }
+
+.m4-letter-body p {
+    margin: 0 0 1.45em;
+    line-height: 1.6;
+}
+
+.m4-letter-sign {
+    margin: 10px 0 30px;
+    text-align: right;
+    white-space: pre-line;
+    line-height: 1.35;
+}
+
+/* each of the cards after it stands on its own */
+.m4-extra, .m4-receipt { margin-top: clamp(34px, 7vw, 54px); }

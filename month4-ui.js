@@ -22,9 +22,10 @@
 
   const GLASS_D =
     "M-66,0 L-55,236 C-54,262 -38,272 0,272 C38,272 54,262 55,236 L66,0 Z";
-  // Leans against the inside of the right rim and bends near the top, the
-  // way a bendy straw does, instead of standing up in the middle.
-  const STRAW_D = "M-16,242 L34,4 C36,-10 38,-26 42,-36 C46,-48 54,-58 62,-62";
+  // A plain straight straw, leaning on the inside of the right rim. Flat cut
+  // at both ends (butt caps), one thickness all the way down.
+  const STRAW_D = "M-12,240 L42,-58";
+  const STRAW_W = 15;
   const INSIDE_D =
     "M-61,3 L-50,235 C-49,257 -35,266 0,266 C35,266 49,257 50,235 L61,3 Z";
   // one wavelength wide enough to slide without showing its ends
@@ -174,12 +175,12 @@
     // softened as though seen through the coffee
     const strawIn = make("g", { class: "m4-straw m4-straw-in", filter: "url(#m4Submerged)" });
     strawIn.appendChild(make("path", {
-      d: STRAW_D, stroke: "#c96f8d", "stroke-width": 23,
-      "stroke-linecap": "round", fill: "none", opacity: 0.62,
+      d: STRAW_D, stroke: "#c96f8d", "stroke-width": STRAW_W,
+      "stroke-linecap": "butt", fill: "none", opacity: 0.6,
     }));
     strawIn.appendChild(make("path", {
-      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": 23,
-      "stroke-linecap": "round", fill: "none", opacity: 0.3,
+      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": STRAW_W,
+      "stroke-linecap": "butt", fill: "none", opacity: 0.28,
     }));
     inside.appendChild(strawIn);
 
@@ -249,35 +250,16 @@
     /* ---- the straw above the drink, in front of the glass ---- */
     const strawUp = make("g", { class: "m4-straw m4-straw-up" });
     strawUp.appendChild(make("path", {
-      d: STRAW_D, stroke: "#e07f9f", "stroke-width": 23,
-      "stroke-linecap": "round", fill: "none",
+      d: STRAW_D, stroke: "#e07f9f", "stroke-width": STRAW_W,
+      "stroke-linecap": "butt", fill: "none",
     }));
     strawUp.appendChild(make("path", {
-      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": 23,
-      "stroke-linecap": "round", fill: "none", opacity: 0.9,
-    }));
-    // the concertina at the bend
-    strawUp.appendChild(make("path", {
-      d: "M38,-34 L50,-44 M41,-27 L53,-37 M44,-20 L56,-30",
-      stroke: "#c25c7e", "stroke-width": 2.6, "stroke-linecap": "round", fill: "none",
-      opacity: 0.75,
+      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": STRAW_W,
+      "stroke-linecap": "butt", fill: "none", opacity: 0.9,
     }));
     // only what is above the rim shows here
     strawUp.setAttribute("clip-path", "url(#m4AboveRim)");
     g.appendChild(strawUp);
-
-    // The heart rides on the bent tip. Its position lives on an outer group
-    // with no class on it: the slide animation sets `transform`, which would
-    // otherwise replace the positioning and leave the heart floating off on
-    // its own -- which is exactly what it did before.
-    const tipAt = make("g", { transform: "translate(62,-62)" });
-    const tipAnim = make("g", { class: "m4-straw m4-straw-tip" });
-    tipAnim.appendChild(make("path", {
-      d: "M0,-6 C-8,-16 -20,-14 -20,-4 C-20,6 -8,11 0,18 C8,11 20,6 20,-4 C20,-14 8,-16 0,-6 Z",
-      fill: "#d4486a", class: "m4-straw-heart", transform: "scale(.46)",
-    }));
-    tipAt.appendChild(tipAnim);
-    g.appendChild(tipAt);
 
     /* ---- the tag, hanging from the rim ---- */
     const tag = make("g", { class: "m4-tag" });
@@ -296,6 +278,12 @@
     tx.textContent = label || "";
     card.appendChild(tx);
     tag.appendChild(card);
+    // a little heart stuck on the glass beside it
+    tag.appendChild(make("path", {
+      d: "M0,-6 C-8,-16 -20,-14 -20,-4 C-20,6 -8,11 0,18 C8,11 20,6 20,-4 C20,-14 8,-16 0,-6 Z",
+      fill: "#d4486a", class: "m4-tag-heart",
+      transform: "translate(40,80) scale(.42) rotate(-12)",
+    }));
     g.appendChild(tag);
 
     svg.appendChild(g);
@@ -520,12 +508,24 @@
     });
 
     $("m4-letter-heading").textContent = L.heading || "";
-    const lb = $("m4-letter-body");
+    // the four parts, as their own small cards above the letter
+    const ing = $("m4-ing-list");
     steps.forEach((s) => {
-      const p = document.createElement("p");
-      p.textContent = s.letter || "";
-      lb.appendChild(p);
+      const card = document.createElement("div");
+      card.className = "m4-ing";
+      card.appendChild(stepIcon(s.name));
+      const nm = document.createElement("p");
+      nm.className = "m4-ing-name";
+      nm.textContent = s.name || "";
+      const tx = document.createElement("p");
+      tx.className = "m4-ing-text";
+      tx.textContent = s.letter || "";
+      card.appendChild(nm);
+      card.appendChild(tx);
+      ing.appendChild(card);
     });
+
+    const lb = $("m4-letter-body");
     (L.body || []).forEach((t) => {
       const p = document.createElement("p");
       p.textContent = t;
@@ -553,17 +553,6 @@
     });
     $("m4-receipt-total").textContent = R.total || "";
     $("m4-receipt-footer").textContent = R.footer || "";
-
-    /* ---- the recipe card ---- */
-    const RC = MONTH4.recipe || {};
-    $("m4-recipe-title").textContent = RC.title || "";
-    const rl = $("m4-recipe-items");
-    (RC.items || []).forEach((t) => {
-      const li = document.createElement("li");
-      li.textContent = t;
-      rl.appendChild(li);
-    });
-    $("m4-recipe-makes").textContent = RC.makes || "";
 
     /* ---- January, ticked off and remembered ---- */
     const KEY = "zany-m4-january";

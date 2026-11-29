@@ -73,23 +73,9 @@ const MONTH4 = {
       "Happy 4 months, baby. Here's to every month after this one, and to forever.",
       "I love you more than words could ever say.",
     ],
-    signoff: "Always yours,\nHissy",
+    signoff: "Always yours,\nHissy \u2764\ufe0f",
     photo: "us2.jpg",
     closing: "Can't wait to make you one for real every morning 🫶",
-  },
-
-  /* ---------- How to make her ---------- */
-  recipe: {
-    title: "Recipe: Zany",
-    items: [
-      "1 cup of the biggest heart in the world",
-      "2 spoons of yap (heaped)",
-      "a pinch of HEHEHEHE",
-      "endless squinty smiles",
-      "a splash of chaos",
-      "stir with love, serve with forehead kisses",
-    ],
-    makes: "Makes: 1 love of my life",
   },
 
   /* ---------- January. She ticks these off; they stay ticked. ---------- */
