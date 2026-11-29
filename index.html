@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Yeseva+One&family=Caveat:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=84" />
+    <link rel="stylesheet" href="style.css?v=89" />
   </head>
 
   <body>
@@ -218,11 +218,54 @@
       </div>
     </section>
 
+    <!-- ===================== 6. Month four: the iced coffee ===================== -->
+    <section id="scene-coffee" class="scene">
+      <div class="m4-page">
+
+        <div class="m4-top">
+          <p class="m4-hint" id="m4-hint"></p>
+          <div class="m4-stage" id="m4-stage">
+            <div class="m4-sleeve" id="m4-sleeve" hidden>
+              <span id="m4-sleeve-text"></span>
+            </div>
+          </div>
+          <div class="m4-steps" id="m4-steps"></div>
+        </div>
+
+        <section class="m4-finale" id="m4-finale" hidden>
+          <p class="m4-finale-message" id="m4-finale-message"></p>
+          <div class="m4-finale-letter" id="m4-finale-letter"></div>
+          <figure class="m4-finale-photo" id="m4-finale-photo">
+            <img id="m4-finale-img" alt="" />
+            <span class="m4-missing" id="m4-finale-missing" hidden></span>
+          </figure>
+          <p class="m4-finale-closing" id="m4-finale-closing"></p>
+        </section>
+      </div>
+
+      <div class="m4-card" id="m4-card" hidden>
+        <div class="m4-card-stack">
+          <div class="m4-card-inner">
+            <p class="m4-card-count" id="m4-card-count"></p>
+            <p class="m4-card-title" id="m4-card-title"></p>
+            <figure class="m4-card-photo" id="m4-card-photo">
+              <img id="m4-card-img" alt="" />
+              <span class="m4-missing" id="m4-card-missing" hidden></span>
+            </figure>
+            <p class="m4-card-text" id="m4-card-text"></p>
+          </div>
+          <button class="m4-card-close" id="m4-card-close" type="button">close &#10048;</button>
+        </div>
+      </div>
+    </section>
+
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <audio id="song" loop preload="auto"></audio>
-    <script src="lily.js?v=84"></script>
-    <script src="lily-ui.js?v=84"></script>
-    <script src="script.js?v=84"></script>
+    <script src="month4.js?v=89"></script>
+    <script src="month4-ui.js?v=89"></script>
+    <script src="lily.js?v=89"></script>
+    <script src="lily-ui.js?v=89"></script>
+    <script src="script.js?v=89"></script>
   </body>
 </html>

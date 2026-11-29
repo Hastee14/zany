@@ -2473,3 +2473,421 @@ html:has(body.reading-m2) { background-color: var(--m2-ground); }
 /* belt and braces for anything that doesn't support :has() */
 body { background-color: var(--bg); }
 body.reading-m3 { background-color: var(--ly-night); }
+
+/* ============================================================
+   MONTH FOUR — the iced coffee.
+   Warm and milky where the other months are dark, but the same
+   voice: the site's faces, and its pinks kept as the accent.
+   ============================================================ */
+:root {
+    --m4-cream:  #f6e7d4;
+    --m4-cream2: #ead3b7;
+    --m4-latte:  #d8b490;
+    --m4-roast:  #4a2516;
+    --m4-ink:    #4b2a1a;
+    --m4-soft:   #8a6a52;
+    --m4-pink:   #d4486a;
+    --m4-paper:  #fffaf2;
+}
+
+body.reading-m4 {
+    background:
+        radial-gradient(120% 70% at 50% 18%, #fbf1e4 0%, var(--m4-cream) 48%, var(--m4-cream2) 100%);
+    background-color: var(--m4-cream);
+}
+
+html:has(body.reading-m4) { background-color: var(--m4-cream); }
+
+body.reading-m4 #hearts-canvas { display: none; }
+
+.m4-page {
+    position: relative;
+    z-index: 10;
+    width: min(94vw, 760px);
+    margin: 0 auto;
+    padding: 2vh 0 6vh;
+    text-align: center;
+    color: var(--m4-ink);
+}
+
+.m4-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 92svh;
+}
+
+.m4-hint {
+    margin: 0 0 10px;
+    padding: 8px 18px;
+    background: rgba(255, 250, 242, 0.85);
+    border: 2px solid var(--m4-latte);
+    border-radius: 999px;
+    font-size: clamp(15px, 4vw, 19px);
+    letter-spacing: 1px;
+    color: var(--m4-ink);
+}
+
+/* ---------- The glass ---------- */
+.m4-stage { position: relative; display: flex; justify-content: center; }
+
+.m4-svg {
+    width: auto;
+    height: min(52svh, 420px);
+    max-width: 86vw;
+    overflow: visible;
+    filter: drop-shadow(0 14px 22px rgba(74, 37, 22, 0.22));
+    transition: filter 0.8s ease;
+}
+
+/* nothing is in the glass until she puts it there */
+.m4-coffee, .m4-milk, .m4-ice, .m4-straw { visibility: hidden; }
+.m4-svg.has-ice .m4-ice,
+.m4-svg.has-espresso .m4-coffee,
+.m4-svg.has-milk .m4-milk,
+.m4-svg.has-straw .m4-straw { visibility: visible; }
+
+/* ice: each cube drops and settles */
+.m4-cube {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m4Drop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+@keyframes m4Drop {
+    0%   { transform: translateY(-230px); opacity: 0; }
+    55%  { opacity: 1; }
+    72%  { transform: translateY(10px); }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* espresso: the column rises */
+.m4-coffee {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m4Pour 0.85s cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+
+@keyframes m4Pour {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+
+/* milk: in, then marbling through */
+.m4-milk {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: m4Milk 0.9s cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+
+@keyframes m4Milk {
+    from { transform: scaleY(0); opacity: 0.4; }
+    to   { transform: scaleY(1); opacity: 1; }
+}
+
+.m4-swirl {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m4Swirl 7s ease-in-out infinite;
+}
+
+@keyframes m4Swirl {
+    0%, 100% { transform: translateX(-5px) scaleX(1); }
+    50%      { transform: translateX(5px) scaleX(1.05); }
+}
+
+/* straw: drops in and rocks to a stop */
+.m4-straw {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: m4Straw 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes m4Straw {
+    0%   { transform: translateY(-120px) rotate(-14deg); opacity: 0; }
+    60%  { opacity: 1; }
+    78%  { transform: translateY(0) rotate(5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.m4-straw-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m4Beat 1.9s ease-in-out 0.9s infinite;
+}
+
+@keyframes m4Beat {
+    0%, 100% { transform: translate(34px, -44px) scale(0.62); }
+    50%      { transform: translate(34px, -44px) scale(0.74); }
+}
+
+.m4-label text { font-family: "Caveat", cursive; font-weight: 600; }
+
+/* finished: a soft glow round the whole drink */
+.m4-svg.is-finished {
+    filter:
+        drop-shadow(0 0 26px rgba(232, 160, 110, 0.65))
+        drop-shadow(0 14px 22px rgba(74, 37, 22, 0.22));
+}
+
+/* ---------- The sleeve ---------- */
+.m4-sleeve {
+    position: absolute;
+    left: 50%;
+    bottom: 16%;
+    transform: translateX(-50%);
+    padding: 11px 20px;
+    background: linear-gradient(180deg, #c98f63 0%, #a9704a 100%);
+    border-radius: 9px;
+    box-shadow: 0 5px 14px rgba(74, 37, 22, 0.32);
+    font-family: "Caveat", cursive;
+    font-size: clamp(17px, 4.2vw, 23px);
+    font-weight: 600;
+    color: #fff6ec;
+    white-space: nowrap;
+    animation: m4Sleeve 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes m4Sleeve {
+    from { transform: translateX(-50%) scale(0.86); opacity: 0; }
+    to   { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ---------- The four ingredients ---------- */
+.m4-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 18px);
+    margin-top: clamp(20px, 4vh, 34px);
+}
+
+.m4-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: clamp(66px, 19vw, 86px);
+    padding: 11px 6px 9px;
+    background: var(--m4-paper);
+    border: 2px solid var(--m4-latte);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 rgba(169, 112, 74, 0.35);
+    font-family: inherit;
+    color: var(--m4-ink);
+    cursor: pointer;
+    transition: transform 0.16s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.m4-step-icon { font-size: clamp(22px, 6vw, 28px); line-height: 1; }
+.m4-step-name { font-size: clamp(11px, 2.9vw, 13px); letter-spacing: 0.5px; }
+
+.m4-step[data-state="next"] {
+    border-color: var(--m4-pink);
+    animation: m4Nudge 1.7s ease-in-out infinite;
+}
+
+@keyframes m4Nudge {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+.m4-step[data-state="next"]:hover { transform: translateY(-5px) scale(1.04); }
+
+.m4-step[data-state="later"] { opacity: 0.38; cursor: default; box-shadow: none; }
+
+.m4-step[data-state="done"] {
+    opacity: 0.6;
+    cursor: default;
+    border-color: #9ab37f;
+    box-shadow: none;
+}
+
+.m4-step[data-state="done"]::after {
+    content: "✓";
+    position: absolute;
+    margin-top: -46px;
+    margin-left: 30px;
+    font-size: 15px;
+    color: #5f8440;
+}
+
+/* ---------- The quarter of the letter ---------- */
+.m4-card {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 4vh 4vw 5vh;
+    background: rgba(60, 33, 20, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.m4-card.is-open { opacity: 1; }
+
+.m4-card-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: auto;
+}
+
+.m4-card-inner {
+    width: min(88vw, 480px);
+    padding: clamp(24px, 5vw, 36px);
+    background: var(--m4-paper);
+    border: 2px solid var(--m4-latte);
+    border-radius: 18px;
+    box-shadow: 0 18px 44px rgba(50, 26, 14, 0.4);
+    transform: translateY(12px) scale(0.95);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m4-card.is-open .m4-card-inner { transform: none; }
+
+.m4-card-count {
+    margin: 0 0 6px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(17px, 4vw, 21px);
+    color: var(--m4-soft);
+}
+
+.m4-card-title {
+    margin: 0 0 16px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(17px, 4vw, 22px);
+    line-height: 1.3;
+    color: var(--m4-roast);
+}
+
+.m4-card-photo,
+.m4-finale-photo {
+    width: min(94%, 300px);
+    margin: 0 auto 16px;
+    padding: 9px 9px 7px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(50, 26, 14, 0.26);
+    transform: rotate(var(--tilt, -2deg));
+}
+
+.m4-card-photo img,
+.m4-finale-photo img { display: block; width: 100%; height: auto; }
+
+.m4-missing {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 140px;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-line;
+    color: var(--m4-soft);
+    background: rgba(216, 180, 144, 0.3);
+}
+
+.m4-card-text {
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 4.4vw, 25px);
+    font-weight: 500;
+    line-height: 1.52;
+    color: var(--m4-ink);
+    white-space: pre-line;
+}
+
+.m4-card-close {
+    padding: 9px 20px;
+    background: var(--m4-roast);
+    border: 2px solid var(--m4-latte);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: clamp(13px, 3.2vw, 16px);
+    color: #fdf3e6;
+    cursor: pointer;
+}
+
+/* ---------- The whole letter, once the drink is done ---------- */
+.m4-finale {
+    margin-top: clamp(30px, 7vh, 60px);
+    padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 40px);
+    background: var(--m4-paper);
+    border: 2px solid var(--m4-latte);
+    border-radius: 22px;
+    box-shadow: 0 16px 38px rgba(74, 37, 22, 0.16);
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m4-finale.is-in { opacity: 1; transform: none; }
+
+.m4-finale-message {
+    margin: 0 0 20px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(21px, 5.2vw, 32px);
+    line-height: 1.3;
+    color: var(--m4-roast);
+    text-wrap: balance;
+}
+
+.m4-finale-letter p {
+    margin: 0 0 1.1em;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 4.3vw, 24px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--m4-ink);
+    text-align: left;
+    white-space: pre-line;
+}
+
+.m4-finale-photo { margin-top: 26px; }
+
+.m4-finale-closing {
+    margin: 22px 0 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 4.4vw, 25px);
+    color: var(--m4-soft);
+    text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m4-cube, .m4-coffee, .m4-milk, .m4-swirl, .m4-straw,
+    .m4-straw-heart, .m4-sleeve, .m4-step[data-state="next"] { animation: none; }
+    .m4-card, .m4-card-inner, .m4-finale { transition: none; }
+}
+
+/* the tick belongs on its own button, not floating above the row */
+.m4-step { position: relative; }
+
+.m4-step[data-state="done"]::after {
+    position: absolute;
+    top: 4px;
+    right: 7px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: #5f8440;
+}
+
+/* the sleeve wraps the lower half of the glass, clear of the label */
+.m4-sleeve { bottom: 13%; }
+
+/* The glass is appended after the sleeve, so the sleeve was painting behind
+   it -- only the ends showed past the rim. And a real sleeve is as wide as
+   the cup, not wider, so the text wraps inside it rather than sticking out. */
+.m4-sleeve {
+    z-index: 2;
+    width: min(60%, 230px);
+    padding: 10px 12px;
+    font-size: clamp(14px, 3.4vw, 18px);
+    line-height: 1.2;
+    white-space: normal;
+    text-align: center;
+}

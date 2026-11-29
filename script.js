@@ -19,6 +19,7 @@ const SHELF = {
     { key: "m1", label: "month one", sub: "30 august" },
     { key: "m2", label: "month two", sub: "30 september" },
     { key: "m3", label: "month three", sub: "30 october" },
+    { key: "m4", label: "month four", sub: "30 november" },
   ],
 };
 
@@ -222,6 +223,17 @@ const CONFIG = {
 const MONTH3 = {
   password: "6767",
   occasion: "three months",
+  lockTitle: "this one's locked too",
+  lockHint: "same number ❀",
+  lockError: "not quite. try again ❀",
+};
+
+/* ============================================================================
+   ✏️  MONTH FOUR — the iced coffee. Its four parts live in month4.js.
+   ============================================================================ */
+const MONTH4LOCK = {
+  password: "6767",
+  occasion: "four months",
   lockTitle: "this one's locked too",
   lockHint: "same number ❀",
   lockError: "not quite. try again ❀",
@@ -876,6 +888,7 @@ askCard.addEventListener("click", () => {
 const shelfScene = document.getElementById("scene-shelf");
 const month2Page = document.getElementById("scene-month2");
 const lilyPage = document.getElementById("scene-lily");
+const coffeePage = document.getElementById("scene-coffee");
 
 // One entry per card on the shelf. `scene` is the page its PIN opens.
 const LETTERS = {
@@ -920,12 +933,28 @@ const LETTERS = {
       if (typeof window.initLily === "function") window.initLily();
     },
   },
+  m4: {
+    password: MONTH4LOCK.password,
+    occasion: MONTH4LOCK.occasion,
+    lockTitle: MONTH4LOCK.lockTitle,
+    lockHint: MONTH4LOCK.lockHint,
+    lockError: MONTH4LOCK.lockError,
+    scene: coffeePage,
+    // The song waits for the first ingredient -- a browser won't play it
+    // before she touches something, so month four starts its own.
+    song: "",
+    bodyClass: "reading reading-m4",
+    books: 0,
+    onOpen: () => {
+      if (typeof window.initCoffee === "function") window.initCoffee();
+    },
+  },
 };
 
 let active = null; // the letter she picked, until she gets the PIN right
 
 function showScene(scene) {
-  [shelfScene, lockScene, letterPage, month2Page, lilyPage].forEach((s) => {
+  [shelfScene, lockScene, letterPage, month2Page, lilyPage, coffeePage].forEach((s) => {
     if (s) s.classList.remove("is-active", "leaving");
   });
   scene.classList.add("is-active");
