@@ -1055,11 +1055,46 @@ function openLetter() {
 
   if (typeof active.onOpen === "function") active.onOpen();
 
+  backBtn.hidden = false;
+
   document.body.classList.add(...active.bodyClass.split(" "));
   showScene(active.scene);
   window.scrollTo(0, 0);
   setupReveal();
 }
+
+/* ============================================================================
+   A way back out of a month
+   ============================================================================ */
+const backBtn = document.getElementById("back-to-shelf");
+
+// Every month is a one-way door otherwise: once she is inside one, the only
+// way to the others is reloading the page.
+function backToShelfFromMonth() {
+  opened = false;
+  active = null;
+
+  song.pause();
+  songWanted = false;
+  musicToggle.hidden = true;
+  musicToggle.classList.remove("is-muted");
+
+  document.body.classList.remove("reading", "reading-m2", "reading-m3", "reading-m4");
+  backBtn.hidden = true;
+
+  showScene(shelfScene);
+  window.scrollTo(0, 0);
+}
+
+backBtn.addEventListener("click", backToShelfFromMonth);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || backBtn.hidden) return;
+  // Escape closes a card or the letter first; it only leaves the month once
+  // there is nothing open on top of it.
+  if (document.querySelector(".lily-card:not([hidden]), .m4-card:not([hidden]), .m4-letter:not([hidden])")) return;
+  backToShelfFromMonth();
+});
 
 const lockError = document.getElementById("lock-error");
 
