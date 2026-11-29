@@ -2891,3 +2891,170 @@ body.reading-m4 #hearts-canvas { display: none; }
     white-space: normal;
     text-align: center;
 }
+
+/* ============================================================
+   MONTH FOUR, take two — a glass that looks like a real drink
+   ============================================================ */
+
+/* no boxed label floating at the top of the page */
+.m4-hint {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--m4-soft);
+    letter-spacing: 2px;
+}
+
+/* half again as big, and sat in the middle of the screen */
+.m4-svg { height: min(68svh, 560px); max-width: 94vw; }
+
+.m4-top { min-height: 100svh; gap: clamp(14px, 3vh, 26px); }
+
+/* the liquid grows from the floor of the glass, not from nowhere */
+.m4-coffee, .m4-milk {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+}
+
+.m4-coffee { animation: m4Rise 0.9s cubic-bezier(0.25, 0.9, 0.35, 1) both; }
+.m4-milk { animation: m4Rise 1s cubic-bezier(0.25, 0.9, 0.35, 1) both; }
+
+@keyframes m4Rise {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+
+/* ice settles on the floor, then lifts once there is something to float in */
+.m4-ice {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m4-svg.has-espresso .m4-ice { transform: translateY(-16px); }
+.m4-svg.has-milk .m4-ice { transform: translateY(-34px); }
+
+.m4-cube { animation: m4Drop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both, m4Bob 5s ease-in-out 1s infinite; }
+
+@keyframes m4Bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -3px; }
+}
+
+/* the marbling keeps moving through the coffee */
+.m4-swirl { animation: m4Swirl 9s ease-in-out infinite; }
+
+@keyframes m4Swirl {
+    0%, 100% { transform: translateX(-7px) scaleY(1); }
+    50%      { transform: translateX(7px) scaleY(1.06); }
+}
+
+.m4-drop {
+    opacity: 0;
+    animation: m4Bead 9s ease-in-out infinite;
+}
+
+@keyframes m4Bead {
+    0%, 70%, 100% { opacity: 0; }
+    20%, 50%      { opacity: 0.55; }
+}
+
+/* the kraft band is drawn in the glass now, so it scales with it */
+.m4-band { visibility: hidden; }
+.m4-svg.has-band .m4-band {
+    visibility: visible;
+    animation: m4Band 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes m4Band {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.m4-band { transform-box: fill-box; transform-origin: center; }
+.m4-band-text { font-family: "Caveat", cursive; font-weight: 600; }
+
+/* ---------- Bigger buttons, drawn icons, a little bounce ---------- */
+.m4-steps { gap: clamp(12px, 3.4vw, 22px); }
+
+.m4-step {
+    width: clamp(78px, 22vw, 104px);
+    padding: 14px 8px 11px;
+    gap: 6px;
+    border-radius: 20px;
+}
+
+svg.m4-step-icon {
+    width: clamp(30px, 8vw, 40px);
+    height: clamp(30px, 8vw, 40px);
+    display: block;
+}
+
+.m4-step-name { font-size: clamp(12px, 3.1vw, 14px); }
+
+.m4-step[data-state="next"]:hover,
+.m4-step[data-state="next"]:focus-visible {
+    transform: translateY(-7px) scale(1.06);
+    outline: none;
+}
+
+/* ---------- Something going on behind ---------- */
+.m4-bokeh, .m4-drift {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.m4-bokeh span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(26px);
+    opacity: 0.55;
+    animation: m4Bokeh 16s ease-in-out infinite;
+}
+
+.m4-bokeh span:nth-child(1) { left: 6%;  top: 12%; width: 150px; height: 150px; background: #f3d9b4; }
+.m4-bokeh span:nth-child(2) { left: 74%; top: 8%;  width: 190px; height: 190px; background: #f0c9a0; animation-delay: 2s; }
+.m4-bokeh span:nth-child(3) { left: 80%; top: 62%; width: 160px; height: 160px; background: #f6dfc6; animation-delay: 4s; }
+.m4-bokeh span:nth-child(4) { left: 2%;  top: 66%; width: 200px; height: 200px; background: #eccfae; animation-delay: 6s; }
+.m4-bokeh span:nth-child(5) { left: 44%; top: 84%; width: 170px; height: 170px; background: #f7e3cc; animation-delay: 8s; }
+
+@keyframes m4Bokeh {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+    50%      { transform: translate(14px, -20px) scale(1.12); opacity: 0.68; }
+}
+
+.m4-float {
+    position: absolute;
+    display: block;
+    opacity: 0.3;
+    animation: m4Float 12s ease-in-out infinite;
+}
+
+.m4-float svg { display: block; width: 100%; height: auto; }
+
+@keyframes m4Float {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.22; }
+    50%      { transform: translateY(-26px) rotate(14deg); opacity: 0.42; }
+}
+
+.m4-page { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .m4-bokeh span, .m4-float, .m4-drop, .m4-cube, .m4-band { animation: none; }
+    .m4-ice { transition: none; }
+}
+
+/* all four ingredients on one row, even on a narrow phone */
+.m4-steps { flex-wrap: nowrap; gap: clamp(7px, 2.2vw, 20px); }
+
+.m4-step {
+    width: clamp(64px, 19vw, 104px);
+    min-width: 0;
+    padding: 12px 5px 10px;
+}
+
+svg.m4-step-icon { width: clamp(26px, 7.4vw, 40px); height: clamp(26px, 7.4vw, 40px); }
+.m4-step-name { font-size: clamp(10px, 2.8vw, 14px); }
