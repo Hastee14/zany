@@ -22,6 +22,9 @@
 
   const GLASS_D =
     "M-66,0 L-55,236 C-54,262 -38,272 0,272 C38,272 54,262 55,236 L66,0 Z";
+  // Leans against the inside of the right rim and bends near the top, the
+  // way a bendy straw does, instead of standing up in the middle.
+  const STRAW_D = "M-16,242 L34,4 C36,-10 38,-26 42,-36 C46,-48 54,-58 62,-62";
   const INSIDE_D =
     "M-61,3 L-50,235 C-49,257 -35,266 0,266 C35,266 49,257 50,235 L61,3 Z";
   // one wavelength wide enough to slide without showing its ends
@@ -51,8 +54,14 @@
     clip.appendChild(make("path", { d: INSIDE_D }));
     defs.appendChild(clip);
 
+    const above = make("clipPath", { id: "m4AboveRim" });
+    above.appendChild(make("rect", { x: -200, y: -200, width: 400, height: 206 }));
+    defs.appendChild(above);
+
     grad("m4Coffee", [["0%", "#5a2d18"], ["40%", "#40200f"], ["100%", "#2c1409"]], true);
-    grad("m4Latte", [["0%", "#d9ab7c"], ["36%", "#b9834f"], ["100%", "#6b3a1d"]], true);
+    grad("m4Latte", [
+      ["0%", "#e8cda8"], ["16%", "#d6ae82"], ["48%", "#9c6a3d"], ["100%", "#3a1c0c"],
+    ], true);
     grad("m4Glass", [
       ["0%", "rgba(255,255,255,.42)"], ["14%", "rgba(255,255,255,.08)"],
       ["55%", "rgba(255,255,255,.04)"], ["86%", "rgba(255,255,255,.08)"],
@@ -63,6 +72,19 @@
     [["0%", "rgba(20,2,10,.5)"], ["70%", "rgba(20,2,10,.18)"], ["100%", "rgba(20,2,10,0)"]]
       .forEach(([o, c]) => sh.appendChild(make("stop", { offset: o, "stop-color": c })));
     defs.appendChild(sh);
+
+    // diagonal stripes, used as a STROKE so they wrap around the straw
+    const stripe = make("pattern", {
+      id: "m4Stripe", width: 15, height: 15,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(38)",
+    });
+    stripe.appendChild(make("rect", { width: 7, height: 15, fill: "#fff1f5" }));
+    defs.appendChild(stripe);
+
+    // the part of the straw under the coffee is softened, as if seen through it
+    const blur = make("filter", { id: "m4Submerged" });
+    blur.appendChild(make("feGaussianBlur", { stdDeviation: "1.1" }));
+    defs.appendChild(blur);
 
     svg.appendChild(defs);
     const g = make("g", { class: "m4-glass" });
@@ -116,7 +138,20 @@
     liquid.appendChild(coffee);
     const latte = make("g", { class: "m4-fill m4-fill-latte" });
     latte.appendChild(make("path", { d: WAVE_D, fill: "url(#m4Latte)", class: "m4-wave m4-wave-2" }));
+    // foam: a soft bright line riding the surface rather than a flat cut
+    latte.appendChild(make("path", {
+      d: WAVE_D, fill: "none", stroke: "#fff4e4", "stroke-width": 7,
+      opacity: 0.6, class: "m4-wave m4-wave-2 m4-foam",
+    }));
     liquid.appendChild(latte);
+
+    // a swirl of milk still turning through the middle
+    const mid = make("g", { class: "m4-midswirl" });
+    mid.appendChild(make("path", {
+      d: "M-68,74 C-40,56 -14,92 12,70 C38,48 58,84 70,64 L70,104 C56,122 36,92 10,112 C-16,132 -42,98 -68,116 Z",
+      fill: "#f3ddc0", opacity: 0.34,
+    }));
+    liquid.appendChild(mid);
     inside.appendChild(liquid);
 
     // milk blooming down through it
@@ -135,11 +170,24 @@
     });
     inside.appendChild(bloom);
 
+    // the straw's submerged length: inside the glass, behind the ice, and
+    // softened as though seen through the coffee
+    const strawIn = make("g", { class: "m4-straw m4-straw-in", filter: "url(#m4Submerged)" });
+    strawIn.appendChild(make("path", {
+      d: STRAW_D, stroke: "#c96f8d", "stroke-width": 23,
+      "stroke-linecap": "round", fill: "none", opacity: 0.62,
+    }));
+    strawIn.appendChild(make("path", {
+      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": 23,
+      "stroke-linecap": "round", fill: "none", opacity: 0.3,
+    }));
+    inside.appendChild(strawIn);
+
     // ice, resting on the floor then floating
     const iceG = make("g", { class: "m4-ice" });
     [
-      [-26, 196, -13, 1.0], [22, 182, 12, 0.9], [-4, 226, 8, 1.06],
-      [30, 236, -10, 0.84], [-30, 252, 15, 0.94], [6, 258, -7, 0.88],
+      [-24, 150, -13, 1.0], [20, 162, 12, 0.92], [-4, 206, 8, 1.06],
+      [30, 222, -10, 0.84], [-30, 244, 15, 0.94], [8, 256, -7, 0.88],
     ].forEach(([x, y, rot, sc], i) => {
       const cube = make("g", { class: "m4-cube" });
       cube.style.animationDelay = (i * 0.13) + "s";
@@ -198,27 +246,38 @@
       });
     g.appendChild(dew);
 
-    /* ---- straw, with the heart fixed to its top ---- */
-    const strawG = make("g", { class: "m4-straw" });
-    strawG.appendChild(make("path", {
-      d: "M-34,-66 L2,196", stroke: "#e07f9f", "stroke-width": 14,
+    /* ---- the straw above the drink, in front of the glass ---- */
+    const strawUp = make("g", { class: "m4-straw m4-straw-up" });
+    strawUp.appendChild(make("path", {
+      d: STRAW_D, stroke: "#e07f9f", "stroke-width": 23,
       "stroke-linecap": "round", fill: "none",
     }));
-    strawG.appendChild(make("path", {
-      d: "M-34,-66 L2,196", stroke: "#fff1f5", "stroke-width": 5.5,
-      "stroke-linecap": "round", fill: "none", "stroke-dasharray": "14 17", opacity: 0.85,
+    strawUp.appendChild(make("path", {
+      d: STRAW_D, stroke: "url(#m4Stripe)", "stroke-width": 23,
+      "stroke-linecap": "round", fill: "none", opacity: 0.9,
     }));
-    // the heart rides on the straw's top end: its own group holds the
-    // position, and only the inner path is animated, so a CSS transform
-    // can't knock it off the straw
-    const heartAt = make("g", { transform: "translate(-34,-80)" });
-    const heart = make("path", {
+    // the concertina at the bend
+    strawUp.appendChild(make("path", {
+      d: "M38,-34 L50,-44 M41,-27 L53,-37 M44,-20 L56,-30",
+      stroke: "#c25c7e", "stroke-width": 2.6, "stroke-linecap": "round", fill: "none",
+      opacity: 0.75,
+    }));
+    // only what is above the rim shows here
+    strawUp.setAttribute("clip-path", "url(#m4AboveRim)");
+    g.appendChild(strawUp);
+
+    // The heart rides on the bent tip. Its position lives on an outer group
+    // with no class on it: the slide animation sets `transform`, which would
+    // otherwise replace the positioning and leave the heart floating off on
+    // its own -- which is exactly what it did before.
+    const tipAt = make("g", { transform: "translate(62,-62)" });
+    const tipAnim = make("g", { class: "m4-straw m4-straw-tip" });
+    tipAnim.appendChild(make("path", {
       d: "M0,-6 C-8,-16 -20,-14 -20,-4 C-20,6 -8,11 0,18 C8,11 20,6 20,-4 C20,-14 8,-16 0,-6 Z",
-      fill: "#d4486a", class: "m4-straw-heart", transform: "scale(.72)",
-    });
-    heartAt.appendChild(heart);
-    strawG.appendChild(heartAt);
-    g.appendChild(strawG);
+      fill: "#d4486a", class: "m4-straw-heart", transform: "scale(.46)",
+    }));
+    tipAt.appendChild(tipAnim);
+    g.appendChild(tipAt);
 
     /* ---- the tag, hanging from the rim ---- */
     const tag = make("g", { class: "m4-tag" });
@@ -267,71 +326,6 @@
     const svg = make("svg", { viewBox: "0 0 24 24", class: "m4-step-icon", "aria-hidden": "true" });
     svg.innerHTML = ICONS[name] || "";
     return svg;
-  }
-
-  /* ---------------------------------------------------------------- sound */
-  // Synthesised rather than shipped: a clink and a pour cost nothing to
-  // download and can't go missing.
-  let actx = null;
-  const muted = () => {
-    const t = document.getElementById("music-toggle");
-    return !!(t && t.classList.contains("is-muted"));
-  };
-
-  function ctx() {
-    if (actx) return actx;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      actx = new AC();
-    } catch (e) {
-      return null;
-    }
-    return actx;
-  }
-
-  function clink(when) {
-    if (muted()) return;
-    const c = ctx();
-    if (!c) return;
-    if (c.state === "suspended") c.resume().catch(() => { });
-    const t = c.currentTime + (when || 0);
-    const osc = c.createOscillator();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(1500 + Math.random() * 900, t);
-    osc.frequency.exponentialRampToValueAtTime(700, t + 0.1);
-    const gain = c.createGain();
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    osc.connect(gain).connect(c.destination);
-    osc.start(t);
-    osc.stop(t + 0.25);
-  }
-
-  function pourSound(dur) {
-    if (muted()) return;
-    const c = ctx();
-    if (!c) return;
-    if (c.state === "suspended") c.resume().catch(() => { });
-    const t = c.currentTime;
-    const len = Math.max(0.4, dur || 2);
-    const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
-    const ch = buf.getChannelData(0);
-    for (let i = 0; i < ch.length; i++) {
-      const p = i / ch.length;
-      ch[i] = (Math.random() * 2 - 1) * Math.min(1, p * 8) * Math.min(1, (1 - p) * 6);
-    }
-    const src = c.createBufferSource();
-    src.buffer = buf;
-    const band = c.createBiquadFilter();
-    band.type = "bandpass";
-    band.frequency.value = 900;
-    band.Q.value = 0.8;
-    const gain = c.createGain();
-    gain.gain.value = 0.05;
-    src.connect(band).connect(gain).connect(c.destination);
-    src.start(t);
   }
 
   /* ----------------------------------------------------------------- page */
@@ -460,13 +454,6 @@
       done = i + 1;
       paintSteps();
 
-      if (!reduce) {
-        if (name === "ice") for (let k = 0; k < 6; k++) clink(0.13 * k + 0.35);
-        if (name === "espresso") pourSound(2.2);
-        if (name === "milk") pourSound(1.9);
-        if (name === "straw") clink(0.35);
-      }
-
       setTimeout(() => {
         showCard(i);
         busy = false;
@@ -567,51 +554,58 @@
     $("m4-receipt-total").textContent = R.total || "";
     $("m4-receipt-footer").textContent = R.footer || "";
 
-    /* ---- coupons, remembered between visits ---- */
-    const KEY = "zany-m4-coupons";
-    let redeemed = {};
+    /* ---- the recipe card ---- */
+    const RC = MONTH4.recipe || {};
+    $("m4-recipe-title").textContent = RC.title || "";
+    const rl = $("m4-recipe-items");
+    (RC.items || []).forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      rl.appendChild(li);
+    });
+    $("m4-recipe-makes").textContent = RC.makes || "";
+
+    /* ---- January, ticked off and remembered ---- */
+    const KEY = "zany-m4-january";
+    let ticked = {};
     try {
-      redeemed = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+      ticked = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
     } catch (e) {
-      redeemed = {}; // private window, blocked storage -- just start fresh
+      ticked = {}; // private window or storage blocked -- start fresh
     }
 
-    function remember() {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(redeemed));
-      } catch (e) {
-        /* nothing to do; the page still works for this visit */
-      }
-    }
-
-    $("m4-coupons-note").textContent = MONTH4.couponsNote || "";
-    const cwrap = $("m4-coupons");
-    (MONTH4.coupons || []).forEach((c, i) => {
+    const TD = MONTH4.todo || {};
+    $("m4-todo-title").textContent = TD.title || "";
+    const tl = $("m4-todo-items");
+    (TD.items || []).forEach((t, i) => {
+      const li = document.createElement("li");
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "m4-coupon";
-      b.innerHTML =
-        '<span class="m4-coupon-edge" aria-hidden="true"></span>' +
-        '<span class="m4-coupon-body"></span>' +
-        '<span class="m4-coupon-stamp" aria-hidden="true"></span>';
-      b.querySelector(".m4-coupon-body").innerHTML = "";
-      const t = document.createElement("strong");
-      t.textContent = c.title || "";
-      const d = document.createElement("span");
-      d.textContent = c.detail || "";
-      b.querySelector(".m4-coupon-body").appendChild(t);
-      b.querySelector(".m4-coupon-body").appendChild(d);
-      b.querySelector(".m4-coupon-stamp").textContent = MONTH4.couponsStamp || "REDEEMED";
-
-      if (redeemed[i]) b.classList.add("is-used");
+      b.className = "m4-tick";
+      b.innerHTML = '<span class="m4-tick-box" aria-hidden="true"></span>' +
+                    '<span class="m4-tick-text"></span>' +
+                    '<span class="m4-tick-pop" aria-hidden="true"></span>';
+      b.querySelector(".m4-tick-text").textContent = t;
+      b.setAttribute("aria-pressed", ticked[i] ? "true" : "false");
+      if (ticked[i]) b.classList.add("is-done");
       b.addEventListener("click", () => {
-        if (b.classList.contains("is-used")) return;
-        b.classList.add("is-used", "is-stamping");
-        redeemed[i] = true;
-        remember();
-        if (!reduce) clink(0);
+        const on = !b.classList.contains("is-done");
+        b.classList.toggle("is-done", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) {
+          b.classList.remove("is-popping");
+          void b.offsetWidth; // restart the little heart
+          b.classList.add("is-popping");
+        }
+        ticked[i] = on;
+        try {
+          localStorage.setItem(KEY, JSON.stringify(ticked));
+        } catch (e) {
+          /* the page still works for this visit */
+        }
       });
-      cwrap.appendChild(b);
+      li.appendChild(b);
+      tl.appendChild(li);
     });
 
     paintSteps();

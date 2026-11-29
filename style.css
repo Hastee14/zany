@@ -3152,91 +3152,179 @@ svg.m4-step-icon {
     color: #8a6775;
 }
 
-/* ---------- Coupons ---------- */
-.m4-coupons-note {
-    margin: clamp(28px, 6vw, 42px) 0 14px;
-    font-family: "Caveat", cursive;
-    font-size: clamp(18px, 4.2vw, 23px);
-    color: var(--m4-soft);
-}
-
-.m4-coupons { display: flex; flex-direction: column; gap: 14px; }
-
-.m4-coupon {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 16px 18px 16px 34px;
-    background: #fff7ef;
-    border: 2px dashed var(--m4-rose);
-    border-radius: 12px;
-    font-family: inherit;
-    color: var(--m4-ink);
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
-    transition: transform 0.18s ease, opacity 0.3s ease;
-}
-
-.m4-coupon:hover:not(.is-used) { transform: translateY(-3px); }
-
-/* the perforated stub down the left */
-.m4-coupon-edge {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 16px;
-    width: 2px;
-    background: repeating-linear-gradient(180deg, var(--m4-rose) 0 5px, transparent 5px 11px);
-    opacity: 0.6;
-}
-
-.m4-coupon-body { display: block; }
-
-.m4-coupon-body strong {
-    display: block;
-    font-family: "Yeseva One", Georgia, serif;
-    font-size: clamp(15px, 3.6vw, 18px);
-    color: var(--m4-deep);
-}
-
-.m4-coupon-body span {
-    display: block;
-    margin-top: 4px;
-    font-family: "Caveat", cursive;
-    font-size: clamp(17px, 4vw, 21px);
-    color: var(--m4-ink);
-}
-
-.m4-coupon-stamp {
-    position: absolute;
-    top: 50%;
-    right: 14px;
-    padding: 5px 12px;
-    border: 3px solid #b3324f;
-    border-radius: 6px;
-    font-family: "Pixelify Sans", monospace;
-    font-size: clamp(12px, 3vw, 15px);
-    letter-spacing: 2px;
-    color: #b3324f;
-    opacity: 0;
-    transform: translateY(-50%) rotate(-14deg) scale(2.4);
-    pointer-events: none;
-}
-
-.m4-coupon.is-used { opacity: 0.72; cursor: default; }
-.m4-coupon.is-used .m4-coupon-stamp { opacity: 0.9; transform: translateY(-50%) rotate(-14deg) scale(1); }
-.m4-coupon.is-stamping .m4-coupon-stamp { animation: m4Stamp 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
-
-@keyframes m4Stamp {
-    0%   { opacity: 0; transform: translateY(-50%) rotate(-14deg) scale(2.4); }
-    70%  { opacity: 1; transform: translateY(-50%) rotate(-14deg) scale(0.92); }
-    100% { opacity: 0.9; transform: translateY(-50%) rotate(-14deg) scale(1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .m4-cube, .m4-wave, .m4-cloud, .m4-pourer, .m4-stream-coffee, .m4-stream-milk,
     .m4-straw, .m4-straw-heart, .m4-ring, .m4-bead, .m4-heart, .m4-hint,
     .m4-step[data-state="next"], .m4-coupon-stamp { animation: none; }
     .m4-liquid, .m4-ice, .m4-env, .m4-env-flap, .m4-sheet { transition: none; }
+}
+
+/* ---------- A straw that bends, and a drink with some depth ---------- */
+.m4-straw-up, .m4-straw-tip, .m4-straw-in {
+    transform-box: fill-box;
+    transform-origin: 50% 92%;
+}
+
+.m4-svg.has-straw .m4-straw-up,
+.m4-svg.has-straw .m4-straw-tip,
+.m4-svg.has-straw .m4-straw-in { visibility: visible; }
+
+.m4-svg.has-straw .m4-straw-up,
+.m4-svg.has-straw .m4-straw-tip,
+.m4-svg.has-straw .m4-straw-in {
+    animation: m4Slide 0.9s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+
+.m4-straw-tip { transform-origin: 50% 100%; }
+
+/* the foam line and the swirl ride with the surface */
+.m4-foam { animation-duration: 7s; }
+
+.m4-midswirl {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    transition: opacity 1.4s ease 0.8s;
+    animation: m4Turn 11s ease-in-out infinite;
+}
+
+.m4-svg.has-milk .m4-midswirl { opacity: 1; }
+
+@keyframes m4Turn {
+    0%, 100% { transform: translateX(-9px) scaleY(1); }
+    50%      { transform: translateX(9px) scaleY(1.08); }
+}
+
+/* beads show as soon as there's something cold in the glass */
+.m4-svg.has-espresso .m4-dew { visibility: visible; }
+
+/* ---------- The cards after the letter ---------- */
+.m4-extra {
+    margin: clamp(28px, 6vw, 44px) auto 0;
+    width: min(100%, 380px);
+    padding: clamp(20px, 4.5vw, 30px) clamp(18px, 4.5vw, 28px);
+    background: #fff7f9;
+    border: 2px dashed var(--m4-rose);
+    border-radius: 16px;
+    text-align: left;
+}
+
+.m4-extra-title {
+    margin: 0 0 14px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(18px, 4.4vw, 23px);
+    color: var(--m4-deep);
+    text-align: center;
+}
+
+.m4-recipe-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.m4-recipe-items li {
+    position: relative;
+    margin: 0 0 9px;
+    padding-left: 20px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 4.2vw, 22px);
+    line-height: 1.4;
+    color: var(--m4-ink);
+}
+
+.m4-recipe-items li::before {
+    content: "–";
+    position: absolute;
+    left: 2px;
+    color: var(--m4-rose);
+}
+
+.m4-recipe-makes {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--m4-rose);
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 4.2vw, 22px);
+    text-align: center;
+    color: var(--m4-deep);
+}
+
+/* ---------- January ---------- */
+.m4-todo-items { margin: 0; padding: 0; list-style: none; }
+.m4-todo-items li { margin: 0 0 6px; }
+
+.m4-tick {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 8px 6px;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 4.2vw, 22px);
+    line-height: 1.35;
+    color: var(--m4-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.m4-tick:hover { background: rgba(201, 113, 141, 0.1); }
+
+.m4-tick-box {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    border: 2px solid var(--m4-rose);
+    border-radius: 5px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.m4-tick-box::after {
+    content: "✓";
+    display: block;
+    margin-top: -3px;
+    font-size: 15px;
+    line-height: 1;
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.m4-tick.is-done .m4-tick-box { background: var(--m4-rose); border-color: var(--m4-rose); }
+.m4-tick.is-done .m4-tick-box::after { opacity: 1; transform: scale(1); }
+.m4-tick.is-done .m4-tick-text { opacity: 0.55; text-decoration: line-through; }
+
+/* a heart pops out of the box when she ticks it */
+.m4-tick-pop {
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    width: 16px;
+    height: 16px;
+    background: var(--m4-pink);
+    clip-path: path("M8 15s-5.8-3.6-7.3-6.8A4 4 0 0 1 8 5a4 4 0 0 1 7.3 3.2C13.8 11.4 8 15 8 15z");
+    opacity: 0;
+    pointer-events: none;
+}
+
+.m4-tick.is-popping .m4-tick-pop { animation: m4Pop 0.8s cubic-bezier(0.3, 1, 0.4, 1) both; }
+
+@keyframes m4Pop {
+    0%   { opacity: 1; transform: translate(0, 0) scale(0.4); }
+    60%  { opacity: 1; transform: translate(-6px, -22px) scale(1.15); }
+    100% { opacity: 0; transform: translate(-10px, -38px) scale(0.9); }
+}
+
+.m4-receipt { margin-top: clamp(28px, 6vw, 44px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .m4-midswirl, .m4-foam, .m4-tick-pop { animation: none; }
 }
