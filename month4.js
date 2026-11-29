@@ -12,8 +12,8 @@
    change the `photo` lines; one that isn't there yet shows a label saying
    which file is missing. Leave `photo` as "" for a part with no picture.
 
-   MUSIC: Alfaaz, as song4.m4a. It starts when she taps the first
-   ingredient, because browsers won't play it sooner. `volume` is 0 to 1 and
+   MUSIC: Alfaaz, as song4.m4a. It starts as soon as the page opens -- the
+   tap on the lock counts as the gesture a browser needs. `volume` is 0 to 1 and
    runs through a gain node -- iOS ignores an audio element's own volume, so
    the gain is the only thing that actually works on her phone. Nudge this
    one number if it isn't right.
@@ -28,28 +28,28 @@ const MONTH4 = {
       name: "ice",
       title: "the ice",
       letter: "Baby. You are literally like ice cubes. Whenever I'm stressed, and there's a lot on my mind and everything feels like too much, you just cool me down. One \"baby\" from you and it feels like all the problems in the world disappear. You're my comfort jaanu. You're my peace ❤️❤️❤️",
-      photo: "petal1.jpg",
+      photo: "m4-1.jpg",
     },
     {
       icon: "☕",
       name: "espresso",
       title: "the espresso",
       letter: "YOU ARE LITERALLY A SHOT OF ESPRESSO. Not just one. But multiple. Baby you recharge me. I want nothing more after a long day than to talk to my Zany. You believe in me more than I believe in myself baby. And I'm so happy I have you with me always 🫶🫶",
-      photo: "petal3.jpg",
+      photo: "m4-2.jpg",
     },
     {
       icon: "🥛",
       name: "milk",
       title: "the milk",
       letter: "My love. Even my worst days get better when you're in them. They get sweet. Your yap, your HEHEHEHHEEH, the reels you send me, all the conversations we have make life so much better. Life before you was just like plain black coffee. Now it's my favorite drink ❤️❤️",
-      photo: "petal2.jpg",
+      photo: "m4-3.jpg",
     },
     {
       icon: "🥤",
       name: "straw",
       title: "the straw",
       letter: "And you know what. Coffee isn't complete without a straw. And I'm not complete without you baby. You're the missing piece of my puzzle. You have my heart always. I CAN'T WAIT FOR JANUARY. To finally see you and hug you and hold your hand. And one day I'll be making you this every morning ❤️❤️❤️❤️❤️",
-      photo: "petal4.jpg",
+      photo: "m4-4.jpg",
     },
   ],
 
@@ -77,7 +77,7 @@ const MONTH4 = {
       "I love you more than words could ever say",
     ],
     signoff: "Yours for eternity,\nHissy 🫶",
-    photo: "us2.jpg",
+    photo: "petal5.jpg",
     closing: "Can't wait to make you one for real every morning 🫶",
   },
 
@@ -113,5 +113,5 @@ const MONTH4 = {
   },
 
   song: "song4.m4a",
-  volume: 0.06,
+  volume: 0.2,
 };

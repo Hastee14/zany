@@ -361,7 +361,6 @@
 
     let done = 0;
     let busy = false;
-    let musicStarted = false;
 
     hintEl.textContent = MONTH4.startHint || "";
 
@@ -430,11 +429,6 @@
     function add(i) {
       if (busy || i !== done) return;
       busy = true;
-
-      if (!musicStarted && MONTH4.song && typeof window.startMusic === "function") {
-        musicStarted = true;
-        window.startMusic(MONTH4.song, 0, MONTH4.volume);
-      }
 
       const name = steps[i].name;
       svg.classList.add("has-" + name);

@@ -940,9 +940,11 @@ const LETTERS = {
     lockHint: MONTH4LOCK.lockHint,
     lockError: MONTH4LOCK.lockError,
     scene: coffeePage,
-    // The song waits for the first ingredient -- a browser won't play it
-    // before she touches something, so month four starts its own.
-    song: "",
+    // Starts with the page: unlocking it is the gesture a browser wants
+    // before it will play anything.
+    song: (typeof MONTH4 !== "undefined" && MONTH4.song) || "",
+    songStart: 0,
+    volume: (typeof MONTH4 !== "undefined" && MONTH4.volume) || 0,
     bodyClass: "reading reading-m4",
     books: 0,
     onOpen: () => {
