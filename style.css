@@ -3402,3 +3402,357 @@ body.reading-m4 #back-to-shelf {
 /* keep it clear of anything a month puts at the top */
 body.reading-m3 .lily-page,
 body.reading-m4 .m4-page { padding-top: 6vh; }
+
+/* ============================================================
+   MONTH FIVE — the mehndi night.
+   The site's maroon night, dressed: marigold, hot pink, leaf
+   green and gold, with the same blush paper card as the rest.
+   ============================================================ */
+:root {
+    --m5-night:  #2b0a18;
+    --m5-deep:   #58122a;
+    --m5-paper:  #fdf3e3;
+    --m5-ink:    #5a2a12;
+    --m5-henna:  #6b3410;
+    --m5-soft:   #9a6a4a;
+    --m5-gold:   #e8b64c;
+    --m5-pink:   #d9478a;
+    --m5-marigold: #f2871b;
+    /* the strings are this wide; the letter is inset past them */
+    --m5-gutter: clamp(44px, 14vw, 120px);
+}
+
+body.reading-m5 {
+    background:
+        radial-gradient(120% 70% at 50% 8%, #5c1026 0%, #3a0c1d 42%, var(--m5-night) 100%);
+    background-color: var(--m5-night);
+}
+
+html:has(body.reading-m5) { background-color: var(--m5-night); }
+body.reading-m5 #hearts-canvas { display: none; }
+
+/* ---------- Layout: decor at the edges, the letter in the middle ---------- */
+.m5-page {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* a definite height, so the stage below can be a definite size and the
+       card's max-height has something to resolve against -- otherwise the
+       card simply grows and the whole page scrolls instead of the letter */
+    height: 100svh;
+    overflow: hidden;
+    padding: 0;
+}
+
+.m5-canopy { width: 100%; height: clamp(54px, 13vw, 92px); flex: 0 0 auto; }
+.m5-canopy-svg { display: block; width: 100%; height: 100%; }
+
+.m5-stage {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    /* clear of the strings down both sides */
+    padding: 10px calc(var(--m5-gutter) + 10px);
+    min-height: 0;
+}
+
+/* ---------- The card on the stage ---------- */
+.m5-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 4.5vw, 30px) clamp(16px, 4.5vw, 30px);
+    background:
+        repeating-linear-gradient(103deg, rgba(154,106,74,.05) 0 2px, transparent 2px 8px),
+        var(--m5-paper);
+    border: 2px solid var(--m5-gold);
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(10, 2, 8, 0.55);
+    min-height: 0;
+}
+
+/* a thin gold rule inside the edge, like a wedding card */
+.m5-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(232, 182, 76, 0.5);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.m5-card-title {
+    margin: 0 0 6px;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: clamp(15px, 3.8vw, 19px);
+    letter-spacing: 1px;
+    color: var(--m5-pink);
+    text-align: center;
+}
+
+.m5-hint {
+    margin: 10px 0 2px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 4.8vw, 24px);
+    color: var(--m5-soft);
+    text-align: center;
+    animation: fadePulse 2.4s ease-in-out infinite;
+    transition: opacity 0.5s ease;
+}
+
+.m5-hint.is-gone { opacity: 0; animation: none; }
+
+/* the letter scrolls inside the card, so the decor never has to move */
+.m5-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+    padding-right: 2px;
+    scrollbar-width: thin;
+}
+
+.m5-text {
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 4.5vw, 24px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--m5-henna);
+    white-space: pre-line;
+    text-align: left;
+}
+
+/* an empty box at the end of what's written: the cone sits on it */
+.m5-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    vertical-align: -0.18em;
+    background: rgba(107, 52, 16, 0.5);
+    animation: m5Blink 1s steps(2) infinite;
+}
+
+@keyframes m5Blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.m5-body.is-finished .m5-text { color: var(--m5-henna); }
+
+.m5-skip {
+    flex: 0 0 auto;
+    padding: 7px 16px;
+    background: rgba(43, 10, 24, 0.7);
+    border: 2px solid rgba(232, 182, 76, 0.55);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: clamp(11px, 2.9vw, 14px);
+    letter-spacing: 1px;
+    color: #f6e3c6;
+    cursor: pointer;
+}
+
+/* ---------- The floor: thaal, urli, dholki ---------- */
+.m5-floor {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 26px);
+    width: 100%;
+    padding: 0 clamp(6px, 3vw, 40px);
+}
+
+.m5-thaal, .m5-dholki { flex: 0 0 auto; width: clamp(96px, 27vw, 190px); }
+.m5-urli { flex: 0 0 auto; width: clamp(88px, 24vw, 170px); }
+
+.m5-thaal-svg, .m5-dholki-svg, .m5-urli-svg { display: block; width: 100%; height: auto; }
+
+/* the cone she picks up, sitting on the thaal */
+.m5-pick {
+    position: absolute;
+    left: clamp(12px, 7vw, 92px);
+    bottom: clamp(26px, 7vw, 54px);
+    z-index: 4;
+    width: clamp(42px, 11vw, 62px);
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: m5Lift 2.4s ease-in-out infinite;
+    transition: opacity 0.4s ease;
+}
+
+.m5-pick-svg { display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 0 10px rgba(255, 214, 140, 0.55)); }
+
+@keyframes m5Lift {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-7px) rotate(3deg); }
+}
+
+.m5-pick.is-taken { opacity: 0; pointer-events: none; animation: none; }
+
+.m5-diyas { flex: 0 0 auto; width: 100%; height: clamp(26px, 7vw, 44px); }
+.m5-diyas-svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- The decor that hangs at the edges ---------- */
+.m5-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: var(--m5-gutter);
+    pointer-events: none;
+}
+
+.m5-side--left { left: 0; }
+.m5-side--right { right: 0; }
+.m5-strings { display: block; width: 100%; height: 100%; }
+
+.m5-string {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: m5Sway 8s ease-in-out infinite;
+}
+
+@keyframes m5Sway {
+    0%, 100% { transform: rotate(-1.1deg); }
+    50%      { transform: rotate(1.1deg); }
+}
+
+.m5-hang {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: m5Sway 7s ease-in-out infinite;
+}
+
+.m5-lights {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    height: 46svh;
+    pointer-events: none;
+}
+
+.m5-lights-svg { display: block; width: 100%; height: 100%; }
+
+.m5-bulb {
+    animation: m5Twinkle 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(255, 210, 130, 0.8));
+}
+
+@keyframes m5Twinkle {
+    0%, 100% { opacity: 0.25; }
+    50%      { opacity: 0.95; }
+}
+
+/* diyas and candles */
+.m5-flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: m5Flicker 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px rgba(255, 190, 90, 0.85));
+}
+
+@keyframes m5Flicker {
+    0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+    35%      { transform: scaleY(1.14) scaleX(0.92); opacity: 1; }
+    70%      { transform: scaleY(0.94) scaleX(1.05); opacity: 0.85; }
+}
+
+.m5-pool { animation: m5Glow 3.4s ease-in-out infinite; }
+
+@keyframes m5Glow {
+    0%, 100% { opacity: 0.12; }
+    50%      { opacity: 0.24; }
+}
+
+.m5-float {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m5Bob 5.5s ease-in-out infinite;
+}
+
+@keyframes m5Bob {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(2.5px, -2px); }
+}
+
+.m5-dupatta {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: m5Sway 9s ease-in-out infinite;
+}
+
+/* ---------- The cone that does the writing ---------- */
+.m5-cone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    width: clamp(26px, 6.4vw, 34px);
+    pointer-events: none;
+    filter: drop-shadow(0 3px 6px rgba(10, 2, 8, 0.5));
+}
+
+.m5-cone svg { display: block; width: 100%; height: auto; transform: rotate(14deg); }
+
+/* it glides across to the card once, then snaps to each letter as it writes */
+.m5-cone.is-gliding { transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.m5-cone.is-writing { transition: none; }
+.m5-cone.is-done { opacity: 0; transition: opacity 0.8s ease; }
+
+/* ---------- Rose petals at the end ---------- */
+.m5-petals {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.m5-petal {
+    position: absolute;
+    top: -6%;
+    width: 15px;
+    height: 11px;
+    background: linear-gradient(140deg, #e692ab, #c9456f);
+    border-radius: 60% 40% 55% 45% / 60% 60% 40% 40%;
+    opacity: 0;
+    scale: var(--s, 1);
+    animation: m5Fall 9s linear infinite;
+}
+
+@keyframes m5Fall {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+    8%   { opacity: 0.9; }
+    85%  { opacity: 0.75; }
+    100% { opacity: 0; transform: translate(var(--x, 0), 108svh) rotate(420deg); }
+}
+
+/* ---------- Small screens: keep the letter clear of everything ---------- */
+@media (max-width: 560px) {
+    .m5-dholki { width: clamp(86px, 25vw, 120px); }
+}
+
+@media (max-height: 680px) {
+    .m5-canopy { height: 46px; }
+    .m5-thaal, .m5-dholki { width: clamp(84px, 22vw, 130px); }
+    .m5-urli { width: clamp(76px, 20vw, 120px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m5-string, .m5-hang, .m5-bulb, .m5-flame, .m5-pool, .m5-float,
+    .m5-dupatta, .m5-pick, .m5-caret, .m5-hint, .m5-petal { animation: none; }
+    .m5-cone { transition: none; }
+}

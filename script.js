@@ -20,6 +20,7 @@ const SHELF = {
     { key: "m2", label: "month two", sub: "30 september" },
     { key: "m3", label: "month three", sub: "30 october" },
     { key: "m4", label: "month four", sub: "30 november" },
+    { key: "m5", label: "month five", sub: "30 december" },
   ],
 };
 
@@ -234,6 +235,17 @@ const MONTH3 = {
 const MONTH4LOCK = {
   password: "6767",
   occasion: "four months",
+  lockTitle: "this one's locked too",
+  lockHint: "same number ❀",
+  lockError: "not quite. try again ❀",
+};
+
+/* ============================================================================
+   ✏️  MONTH FIVE — the mehndi night. Its letter lives in month5.js.
+   ============================================================================ */
+const MONTH5LOCK = {
+  password: "6767",
+  occasion: "five months",
   lockTitle: "this one's locked too",
   lockHint: "same number ❀",
   lockError: "not quite. try again ❀",
@@ -889,6 +901,7 @@ const shelfScene = document.getElementById("scene-shelf");
 const month2Page = document.getElementById("scene-month2");
 const lilyPage = document.getElementById("scene-lily");
 const coffeePage = document.getElementById("scene-coffee");
+const mehndiPage = document.getElementById("scene-mehndi");
 
 // One entry per card on the shelf. `scene` is the page its PIN opens.
 const LETTERS = {
@@ -951,12 +964,28 @@ const LETTERS = {
       if (typeof window.initCoffee === "function") window.initCoffee();
     },
   },
+  m5: {
+    password: MONTH5LOCK.password,
+    occasion: MONTH5LOCK.occasion,
+    lockTitle: MONTH5LOCK.lockTitle,
+    lockHint: MONTH5LOCK.lockHint,
+    lockError: MONTH5LOCK.lockError,
+    scene: mehndiPage,
+    song: (typeof MONTH5 !== "undefined" && MONTH5.song) || "",
+    songStart: 0,
+    volume: (typeof MONTH5 !== "undefined" && MONTH5.volume) || 0,
+    bodyClass: "reading reading-m5",
+    books: 0,
+    onOpen: () => {
+      if (typeof window.initMehndi === "function") window.initMehndi();
+    },
+  },
 };
 
 let active = null; // the letter she picked, until she gets the PIN right
 
 function showScene(scene) {
-  [shelfScene, lockScene, letterPage, month2Page, lilyPage, coffeePage].forEach((s) => {
+  [shelfScene, lockScene, letterPage, month2Page, lilyPage, coffeePage, mehndiPage].forEach((s) => {
     if (s) s.classList.remove("is-active", "leaving");
   });
   scene.classList.add("is-active");
@@ -1079,7 +1108,7 @@ function backToShelfFromMonth() {
   musicToggle.hidden = true;
   musicToggle.classList.remove("is-muted");
 
-  document.body.classList.remove("reading", "reading-m2", "reading-m3", "reading-m4");
+  document.body.classList.remove("reading", "reading-m2", "reading-m3", "reading-m4", "reading-m5");
   backBtn.hidden = true;
 
   showScene(shelfScene);
