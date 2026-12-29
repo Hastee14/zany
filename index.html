@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Yeseva+One&family=Caveat:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=107" />
+    <link rel="stylesheet" href="style.css?v=108" />
   </head>
 
   <body>
@@ -299,49 +299,57 @@
 
     <!-- ===================== 7. Month five: the mehndi night ===================== -->
     <section id="scene-mehndi" class="scene">
-      <div class="m5-lights" id="m5-lights" aria-hidden="true"></div>
-      <div class="m5-side m5-side--left" id="m5-left" aria-hidden="true"></div>
-      <div class="m5-side m5-side--right" id="m5-right" aria-hidden="true"></div>
+      <div class="m5-amb" aria-hidden="true"></div>
 
       <div class="m5-page">
         <div class="m5-canopy" id="m5-canopy" aria-hidden="true"></div>
+        <div class="m5-lights" id="m5-lights" aria-hidden="true"></div>
+        <div class="m5-hang m5-hang--l" id="m5-hang-l" aria-hidden="true"></div>
+        <div class="m5-hang m5-hang--r" id="m5-hang-r" aria-hidden="true"></div>
 
         <div class="m5-stage">
-          <div class="m5-card">
+          <div class="m5-card" id="m5-card">
+            <div class="m5-frame" id="m5-frame" aria-hidden="true"></div>
             <p class="m5-card-title" id="m5-card-title"></p>
-            <p class="m5-hint" id="m5-hint"></p>
-            <div class="m5-body" id="m5-body" hidden><p class="m5-text"><span id="m5-written"></span><span class="m5-caret" id="m5-caret" hidden></span></p>
+            <div class="m5-wrap">
+              <div class="m5-body" id="m5-body">
+                <div class="m5-sheet" id="m5-written"></div>
+                <div class="m5-cone" id="m5-cone" hidden aria-hidden="true"></div>
+              </div>
+              <div class="m5-invite" id="m5-invite">
+                <div class="m5-medallion" id="m5-medallion" aria-hidden="true"></div>
+                <p class="m5-hint" id="m5-hint"></p>
+              </div>
+            </div>
+            <div class="m5-foot">
+              <button class="m5-skip" id="m5-skip" type="button" hidden></button>
             </div>
           </div>
-          <button class="m5-skip" id="m5-skip" type="button" hidden></button>
         </div>
 
         <div class="m5-floor">
-          <button class="m5-pick" id="m5-pick" type="button" aria-label="Take the mehndi cone"></button>
-          <div class="m5-thaal" id="m5-thaal" aria-hidden="true"></div>
-          <div class="m5-urli" id="m5-urli" aria-hidden="true"></div>
+          <div class="m5-thaal-wrap">
+            <div class="m5-thaal" id="m5-thaal" aria-hidden="true"></div>
+            <button class="m5-pick" id="m5-pick" type="button" aria-label="Take the mehndi cone"></button>
+          </div>
+          <div class="m5-diyas" id="m5-diyas" aria-hidden="true"></div>
           <div class="m5-dholki" id="m5-dholki" aria-hidden="true"></div>
         </div>
-
-        <div class="m5-diyas" id="m5-diyas" aria-hidden="true"></div>
       </div>
 
-      <div class="m5-cone" id="m5-cone" hidden aria-hidden="true">
-        <svg viewBox="-24 -34 48 56"><path d="M0,-26 L11,16 C8,22 -8,22 -11,16 Z" fill="#f3e4cb"/><path d="M0,-26 L6,-2 L-3,10 Z" fill="#e0cbab" opacity=".8"/><path d="M0,-26 L4,-14 L-4,-14 Z" fill="#5a3417"/><ellipse cx="0" cy="17" rx="11" ry="4" fill="#d9478a" opacity=".9"/></svg>
-      </div>
-
+      <div class="m5-fly" id="m5-fly" hidden aria-hidden="true"></div>
       <div class="m5-petals" id="m5-petals" aria-hidden="true"></div>
     </section>
 
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <audio id="song" loop preload="auto"></audio>
-    <script src="month5.js?v=107"></script>
-    <script src="month5-ui.js?v=107"></script>
-    <script src="month4.js?v=107"></script>
-    <script src="month4-ui.js?v=107"></script>
-    <script src="lily.js?v=107"></script>
-    <script src="lily-ui.js?v=107"></script>
-    <script src="script.js?v=107"></script>
+    <script src="month5.js?v=108"></script>
+    <script src="month5-ui.js?v=108"></script>
+    <script src="month4.js?v=108"></script>
+    <script src="month4-ui.js?v=108"></script>
+    <script src="lily.js?v=108"></script>
+    <script src="lily-ui.js?v=108"></script>
+    <script src="script.js?v=108"></script>
   </body>
 </html>
