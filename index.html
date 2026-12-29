@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Yeseva+One&family=Caveat:wght@400..700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=108" />
+    <link rel="stylesheet" href="style.css?v=126" />
   </head>
 
   <body>
@@ -299,44 +299,56 @@
 
     <!-- ===================== 7. Month five: the mehndi night ===================== -->
     <section id="scene-mehndi" class="scene">
-      <div class="m5-amb" aria-hidden="true"></div>
+      <!-- the stage, fixed behind everything -->
+      <div class="m5-stage" aria-hidden="true">
+        <div class="m5-curtains" id="m5-curtains"></div>
+        <div class="m5-strands" id="m5-strands"></div>
+        <div class="m5-lights" id="m5-lights"></div>
+        <div class="m5-jhallar" id="m5-jhallar"></div>
+        <div class="m5-garland" id="m5-garland"></div>
+        <div class="m5-ground"></div>
+      </div>
 
-      <div class="m5-page">
-        <div class="m5-canopy" id="m5-canopy" aria-hidden="true"></div>
-        <div class="m5-lights" id="m5-lights" aria-hidden="true"></div>
-        <div class="m5-hang m5-hang--l" id="m5-hang-l" aria-hidden="true"></div>
-        <div class="m5-hang m5-hang--r" id="m5-hang-r" aria-hidden="true"></div>
-
-        <div class="m5-stage">
-          <div class="m5-card" id="m5-card">
-            <div class="m5-frame" id="m5-frame" aria-hidden="true"></div>
-            <p class="m5-card-title" id="m5-card-title"></p>
-            <div class="m5-wrap">
-              <div class="m5-body" id="m5-body">
-                <div class="m5-sheet" id="m5-written"></div>
-                <div class="m5-cone" id="m5-cone" hidden aria-hidden="true"></div>
-              </div>
-              <div class="m5-invite" id="m5-invite">
-                <div class="m5-medallion" id="m5-medallion" aria-hidden="true"></div>
-                <p class="m5-hint" id="m5-hint"></p>
-              </div>
-            </div>
-            <div class="m5-foot">
-              <button class="m5-skip" id="m5-skip" type="button" hidden></button>
-            </div>
-          </div>
+      <!-- the floor, at the foot of the page -->
+      <div class="m5-props">
+        <div class="m5-side">
+          <div class="m5-prop m5-matkas" id="m5-matkas" aria-hidden="true"></div>
+          <div class="m5-prop m5-umbrella" id="m5-umbrella" aria-hidden="true"></div>
         </div>
-
-        <div class="m5-floor">
-          <div class="m5-thaal-wrap">
+        <div class="m5-side">
+          <div class="m5-prop m5-thaal-wrap">
             <div class="m5-thaal" id="m5-thaal" aria-hidden="true"></div>
             <button class="m5-pick" id="m5-pick" type="button" aria-label="Take the mehndi cone"></button>
           </div>
-          <div class="m5-diyas" id="m5-diyas" aria-hidden="true"></div>
-          <div class="m5-dholki" id="m5-dholki" aria-hidden="true"></div>
+          <div class="m5-prop m5-dholki" id="m5-dholki" aria-hidden="true"></div>
         </div>
       </div>
 
+      <!-- the letter -->
+      <div class="m5-page">
+        <div class="m5-card" id="m5-card">
+          <div class="m5-frame" id="m5-frame" aria-hidden="true"></div>
+          <p class="m5-card-title" id="m5-card-title"></p>
+          <div class="m5-invite" id="m5-invite">
+            <div class="m5-motif" id="m5-motif" aria-hidden="true"></div>
+            <button class="m5-hint" id="m5-hint" type="button"></button>
+          </div>
+          <div class="m5-body" id="m5-body" hidden>
+            <div class="m5-sheet" id="m5-written"></div>
+            <div class="m5-photos" id="m5-photos" hidden></div>
+            <div class="m5-end" id="m5-end" hidden>
+              <button class="m5-close" id="m5-close" type="button"></button>
+            </div>
+            <div class="m5-cone" id="m5-cone" hidden aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m5-sides" id="m5-sides" hidden aria-hidden="true"></div>
+      <div class="m5-veil" id="m5-veil" hidden aria-hidden="true"></div>
+      <button class="m5-skip" id="m5-skip" type="button" hidden></button>
+      <button class="m5-follow" id="m5-follow" type="button" hidden>&#8595; follow the mehndi</button>
+      <button class="m5-more" id="m5-more" type="button" hidden>there&rsquo;s more <span aria-hidden="true">&#8595;</span></button>
       <div class="m5-fly" id="m5-fly" hidden aria-hidden="true"></div>
       <div class="m5-petals" id="m5-petals" aria-hidden="true"></div>
     </section>
@@ -344,12 +356,12 @@
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <audio id="song" loop preload="auto"></audio>
-    <script src="month5.js?v=108"></script>
-    <script src="month5-ui.js?v=108"></script>
-    <script src="month4.js?v=108"></script>
-    <script src="month4-ui.js?v=108"></script>
-    <script src="lily.js?v=108"></script>
-    <script src="lily-ui.js?v=108"></script>
-    <script src="script.js?v=108"></script>
+    <script src="month5.js?v=122"></script>
+    <script src="month5-ui.js?v=124"></script>
+    <script src="month4.js?v=111"></script>
+    <script src="month4-ui.js?v=111"></script>
+    <script src="lily.js?v=111"></script>
+    <script src="lily-ui.js?v=111"></script>
+    <script src="script.js?v=111"></script>
   </body>
 </html>

@@ -3405,128 +3405,318 @@ body.reading-m4 .m4-page { padding-top: 6vh; }
 
 
 /* ============================================================
-   MONTH FIVE — the mehndi night.
+   MONTH FIVE — a Pakistani mehndi night.
 
-   The site's own ground and bloom tile stay exactly as they are;
-   everything here is decor laid ON TOP of them. The palette is a
-   mehndi one -- bottle green, hot magenta, henna brown and gold,
-   with mirror-work sparkle -- and marigold only as an accent.
+   Bright, not moody: a wall of satin curtain panels in mustard,
+   magenta, purple, red, orange and green, marigold strands between
+   them, a flower garland and hanging jhallar across the top, a warm
+   curtain of fairy lights, lanterns, and a mustard satin floor with the
+   props standing on it.
+
+   The stage is fixed behind the page. The card grows with the letter
+   and the PAGE scrolls -- nothing scrolls inside the card.
    ============================================================ */
 :root {
-    /* greens */
-    --m5-green:   #0e4a34;
-    --m5-green2:  #15664a;
-    --m5-green3:  #1f8560;
-    --m5-leaf:    #2e9c6e;
-    /* magentas */
-    --m5-mag:     #ad1457;
-    --m5-mag2:    #d92a71;
-    --m5-mag3:    #f26a9d;
-    /* henna + gold */
+    --m5-mustard: #e3a81c;
+    --m5-magenta: #c2185b;
+    --m5-purple:  #6a2a8c;
+    --m5-red:     #a81b31;
+    --m5-orange:  #e2701a;
+    --m5-green:   #2f7d4f;
+    --m5-teal:    #15808a;
+
     --m5-henna:   #5c2e0c;
     --m5-henna2:  #7d4418;
     --m5-gold:    #e3b23c;
     --m5-gold2:   #f7dd9a;
-    --m5-marigold:#f2951f;
-    /* paper */
     --m5-paper:   #fdf4e4;
     --m5-paper2:  #f6e7cf;
-    --m5-soft:    #9b6a46;
 
-    /* the hanging strings live in these gutters; the card is inset past them */
-    --m5-gutter:  clamp(30px, 10vw, 168px);
-    --m5-top:     clamp(88px, 14vh, 158px);
-    --m5-foot:    clamp(118px, 19vh, 186px);
     --m5-cone-s:  0.46;
+    /* how much of the site shows around the stage */
+    --m5-frame:   clamp(10px, 2.6vw, 54px);
+    --m5-floor:   clamp(150px, 23vh, 260px);
+    --m5-propH:   clamp(132px, 21vh, 236px);
 }
 
-/* The background is NOT touched -- month five inherits the site's
-   ground and tile. Only a soft green/magenta haze sits over it. */
-.m5-amb {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(58% 42% at 50% 0%, rgba(21, 102, 74, 0.44), rgba(21, 102, 74, 0) 70%),
-        radial-gradient(42% 34% at 8% 98%, rgba(173, 20, 87, 0.30), rgba(173, 20, 87, 0) 72%),
-        radial-gradient(42% 34% at 92% 98%, rgba(14, 74, 52, 0.34), rgba(14, 74, 52, 0) 72%);
+/* The outer page keeps the site's own ground -- the same maroon and the
+   same lily tile the shelf and the other months use -- and the mehndi
+   stage sits inside it as a framed scene, so this still reads as the
+   same website. */
+body.reading-m5 {
+    background: var(--bg) url("lily-bg.svg") repeat;
+    background-size: 440px 440px;
+    background-attachment: fixed;
 }
-
-body.reading-m5 { overflow: hidden; }
+html:has(body.reading-m5) { background-color: var(--bg); }
 body.reading-m5 #hearts-canvas { display: none; }
-body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
-
-.m5-page {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: hidden;
+/* The letter scrolls under the back link, and the garland sits right
+   behind the music button, so on month five both get the site's solid
+   chrome and are lifted clear of the stage. */
+body.reading-m5 #back-to-shelf {
+    z-index: 130;
+    background: var(--burgundy);
+    border: 2px solid var(--rose);
+    box-shadow: 3px 3px 0 var(--frame-shadow);
+    color: var(--ink-light);
+}
+body.reading-m5 #music-toggle {
+    z-index: 130;
+    background: var(--burgundy);
+    border: 3px solid var(--rose);
+    box-shadow: 3px 3px 0 var(--frame-shadow);
+    color: var(--paper);
 }
 
-/* ---------- The canopy: dupatta swags + gold tassels ---------- */
-.m5-canopy {
+/* the ID beats .scene.is-active, so month five lays out as a normal
+   scrolling block instead of a centred flex column */
+#scene-mehndi { position: relative; min-height: 100svh; }
+#scene-mehndi.is-active { display: block; }
+
+/* ============================================================
+   The stage — fixed, so scrolling never tears a hole in it
+   ============================================================ */
+.m5-stage {
+    position: fixed;
+    inset: var(--m5-frame);
+    z-index: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow:
+        0 0 0 2px var(--burgundy),
+        0 0 0 4px rgba(227, 178, 60, 0.75),
+        0 0 0 6px rgba(43, 8, 22, 0.6),
+        0 18px 50px rgba(20, 2, 10, 0.6);
+    pointer-events: none;
+}
+
+/* ---------- satin curtain panels ---------- */
+.m5-curtains { position: absolute; inset: 0; display: flex; }
+.m5-panel {
+    flex: 1 1 0;
+    background-color: var(--c);
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.05) 24%,
+            rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.4));
+    box-shadow: inset -7px 0 11px rgba(0, 0, 0, 0.24), inset 5px 0 8px rgba(255, 255, 255, 0.1);
+}
+/* the folds, drawn as soft light and shade down the cloth */
+.m5-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0.2) 8px,
+        rgba(255, 255, 255, 0) 17px,
+        rgba(0, 0, 0, 0.24) 26px,
+        rgba(0, 0, 0, 0) 35px);
+}
+.m5-panel { position: relative; }
+/* one broad satin sheen across the whole wall */
+.m5-curtains::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(102deg, rgba(255, 255, 255, 0) 26%,
+        rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0) 62%);
+}
+
+/* ---------- marigold strands between the panels ---------- */
+.m5-strands { position: absolute; inset: 0; }
+.m5-strand {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 4;
     line-height: 0;
     transform-origin: 50% 0;
-    animation: m5drape 9s ease-in-out infinite;
-    filter: drop-shadow(0 10px 18px rgba(8, 2, 6, 0.5));
+    animation: m5sway 7s ease-in-out infinite;
+    filter: drop-shadow(0 5px 8px rgba(40, 4, 18, 0.4));
 }
-@keyframes m5drape {
-    0%, 100% { transform: scaleY(1); }
-    50%      { transform: scaleY(1.018); }
+@keyframes m5sway {
+    0%, 100% { transform: rotate(-1.4deg); }
+    50%      { transform: rotate(1.4deg); }
 }
 
-/* ---------- Fairy lights ---------- */
-.m5-lights {
-    position: absolute;
-    top: clamp(58px, 9vh, 104px);
-    left: 0;
-    width: 100%;
-    z-index: 3;
-    line-height: 0;
-    pointer-events: none;
-}
-.m5-bulb { animation: m5twinkle 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+/* ---------- fairy-light grid ---------- */
+.m5-lights { position: absolute; top: 0; left: 0; width: 100%; line-height: 0; }
+.m5-bulb { animation: m5twinkle 3.4s ease-in-out infinite; }
 @keyframes m5twinkle {
     0%, 100% { opacity: 0.35; }
     50%      { opacity: 1; }
 }
 
-/* ---------- The hanging flower strings (a few, not a wall) ---------- */
+/* ---------- hanging jhallar (little parasols) ---------- */
+.m5-jhallar { position: absolute; top: 0; left: 0; width: 100%; }
 .m5-hang {
-    position: absolute;
-    top: 0;
-    z-index: 3;
-    width: var(--m5-gutter);
-    height: 100%;
-    pointer-events: none;
-}
-.m5-hang--l { left: 0; }
-.m5-hang--r { right: 0; }
-
-.m5-string {
     position: absolute;
     top: 0;
     line-height: 0;
     transform-origin: 50% 0;
-    animation: m5sway 6.5s ease-in-out infinite;
-    filter: drop-shadow(0 6px 10px rgba(8, 2, 6, 0.45));
+    animation: m5swing 4.6s ease-in-out infinite;
+    filter: drop-shadow(0 6px 9px rgba(40, 4, 18, 0.45));
 }
-@keyframes m5sway {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50%      { transform: rotate(1.5deg); }
+@keyframes m5swing {
+    0%, 100% { transform: rotate(-3.5deg); }
+    50%      { transform: rotate(3.5deg); }
 }
 
-/* mirror-work glints, used on the drapes and the thaal */
+/* ---------- the flower garland across the top ---------- */
+.m5-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    filter: drop-shadow(0 8px 14px rgba(40, 4, 18, 0.5));
+}
+
+
+/* ---------- the mustard satin floor ---------- */
+.m5-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--m5-floor);
+    background-image:
+        linear-gradient(180deg, rgba(60, 20, 0, 0.3), rgba(60, 20, 0, 0) 16%),
+        repeating-linear-gradient(97deg, rgba(255, 255, 255, 0.14) 0px,
+            rgba(255, 255, 255, 0) 46px, rgba(0, 0, 0, 0.08) 86px, rgba(0, 0, 0, 0) 130px),
+        linear-gradient(180deg, #edc044, #d8a01d 48%, #b67f12);
+}
+.m5-ground::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(255, 245, 205, 0.1), rgba(255, 245, 205, 0.75), rgba(255, 245, 205, 0.1));
+}
+
+/* ============================================================
+   The props, standing on the floor at the foot of the page
+   ============================================================ */
+/* fixed, like the rest of the stage -- anchored to the document instead,
+   they fell below the fold whenever the page was a little taller than the
+   window, and got sliced in half */
+/* The props sit in two clusters, one at each edge, rather than spread
+   evenly across the floor -- spread out, the middle ones disappeared
+   behind the card the moment she started reading. */
+.m5-side {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    gap: clamp(3px, 1.4vw, 30px);
+}
+
+.m5-props {
+    position: fixed;
+    left: var(--m5-frame);
+    right: var(--m5-frame);
+    bottom: var(--m5-frame);
+    z-index: 2;
+    height: var(--m5-propH);
+    align-content: flex-end;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(2px, 1vw, 24px);
+    padding: 0 clamp(4px, 2.2vw, 46px) clamp(8px, 2vh, 26px);
+}
+/* Each prop is sized by HEIGHT so it always fits the band -- sizing by
+   width let the tall ones (the sign stand especially) overflow upwards
+   and get clipped by the card. */
+.m5-prop {
+    flex: 0 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    line-height: 0;
+}
+.m5-prop svg { display: block; height: 100%; width: auto; }
+
+.m5-matkas   { height: 76%; }
+.m5-umbrella { height: 96%; }
+.m5-dholki   { height: 74%; }
+.m5-thaal-wrap { position: relative; height: 62%; cursor: pointer; }
+/* the tray and the air above it are all one target, never under 68px */
+.m5-thaal-wrap::before {
+    content: "";
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    bottom: -10%;
+    top: -74%;
+    min-width: 68px;
+    min-height: 68px;
+    touch-action: manipulation;
+}
+.m5-thaal { height: 100%; line-height: 0; }
+.m5-thaal svg { display: block; height: 100%; width: auto; }
+
+.m5-matkas, .m5-umbrella, .m5-dholki, .m5-thaal {
+    filter: drop-shadow(0 6px 10px rgba(60, 20, 0, 0.45));
+}
+.m5-dupatta { transform-box: fill-box; transform-origin: 50% 0; animation: m5sway 7.6s ease-in-out infinite; }
+
+/* ---------- the cone she taps ---------- */
+.m5-pick {
+    touch-action: manipulation;
+    position: absolute;
+    left: 50%;
+    bottom: 30%;
+    width: 55%;
+    min-width: 64px;
+    min-height: 64px;
+    aspect-ratio: 116 / 158;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    transform: translateX(-50%);
+    cursor: pointer;
+    animation: m5lift 2.3s ease-in-out infinite;
+}
+.m5-pick svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 7px 10px rgba(60, 20, 0, 0.5)); }
+.m5-pick::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 92%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 252, 226, 0.6), rgba(255, 252, 226, 0) 66%);
+    animation: m5pool 2.3s ease-in-out infinite;
+}
+.m5-pick::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    width: 55%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border: 2px solid #fff7d8;
+    border-radius: 50%;
+    animation: m5ring 2.1s ease-out infinite;
+}
+.m5-pick:hover { animation-play-state: paused; transform: translateX(-50%) translateY(-6px) rotate(-3deg); }
+.m5-pick[disabled] { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+@keyframes m5lift {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+    50%      { transform: translateX(-50%) translateY(-7px) rotate(-3deg); }
+}
+@keyframes m5pool {
+    0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
+    50%      { opacity: 0.95; transform: translateX(-50%) scale(1.09); }
+}
+@keyframes m5ring {
+    0%   { opacity: 0.85; transform: translateX(-50%) scale(0.5); }
+    100% { opacity: 0;    transform: translateX(-50%) scale(2.1); }
+}
 .m5-glint { animation: m5glint 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes m5glint {
     0%, 82%, 100% { opacity: 0.25; transform: scale(0.9); }
@@ -3534,30 +3724,27 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
 }
 
 /* ============================================================
-   The card
+   The card — in front of the stage, and it grows with the letter
    ============================================================ */
-.m5-stage {
+/* This box reaches right across the window and down past the card, so
+   with pointer events on it sat over the cone and ate every click on it.
+   Only the card itself needs them. */
+.m5-page {
+    pointer-events: none;
     position: relative;
-    z-index: 6;
-    flex: 1 1 0;
-    min-height: 0;
+    z-index: 5;
     width: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: var(--m5-top) calc(var(--m5-gutter) + 8px) var(--m5-foot);
+    padding: clamp(256px, 31vh, 352px) calc(var(--m5-frame) + clamp(10px, 2vw, 30px))
+             calc(var(--m5-propH) + clamp(24px, 5vh, 60px));
 }
 
 .m5-card {
+    pointer-events: auto;
     position: relative;
-    display: flex;
-    flex-direction: column;
     width: min(100%, 720px);
-    /* the stage has a definite height, so the card takes all of it and the
-       letter scrolls inside -- without this the body collapses to nothing */
-    height: 100%;
-    max-height: 100%;
-    padding: clamp(20px, 3vw, 30px) clamp(16px, 2.6vw, 26px) clamp(12px, 2vw, 18px);
+    padding: clamp(22px, 3vw, 32px) clamp(18px, 2.8vw, 30px) clamp(14px, 2vw, 20px);
     background:
         linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%),
         linear-gradient(var(--m5-paper), var(--m5-paper2));
@@ -3565,12 +3752,11 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
     box-shadow:
         0 0 0 1px rgba(92, 46, 12, 0.3),
         0 2px 0 0 rgba(255, 255, 255, 0.5) inset,
-        0 26px 60px rgba(8, 2, 6, 0.6);
+        0 30px 70px rgba(50, 6, 24, 0.55);
     color: var(--m5-henna);
     text-align: center;
 }
 
-/* the thin mehndi border: four drawn corners plus a hairline frame */
 .m5-frame {
     position: absolute;
     inset: 7px;
@@ -3598,11 +3784,11 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
 
 .m5-card-title {
     position: relative;
-    margin: 0 0 clamp(10px, 1.6vw, 16px);
+    margin: 0 0 clamp(12px, 1.8vw, 18px);
     font-family: "Yeseva One", Georgia, serif;
     font-size: clamp(21px, 3vw, 31px);
     letter-spacing: 0.5px;
-    color: var(--m5-mag);
+    color: var(--m5-magenta);
 }
 .m5-card-title::after {
     content: "";
@@ -3615,68 +3801,45 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
         linear-gradient(90deg, transparent, rgba(92, 46, 12, 0.42) 18%, rgba(92, 46, 12, 0.42) 82%, transparent) 50% 50% / 100% 1px no-repeat;
 }
 
-/* ---------- The letter itself ---------- */
-/* The letter is laid out from the first frame -- every character is already
-   in place, just not inked -- so the invitation covers it instead of the
-   card standing empty, and nothing moves when the writing starts. */
-.m5-wrap {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-}
-
+/* ---------- before she starts: the mehndi hand ---------- */
 .m5-invite {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 2.4vh, 26px);
-    background: linear-gradient(var(--m5-paper), var(--m5-paper2));
-    transition: opacity 0.45s ease;
+    gap: clamp(14px, 2.6vh, 28px);
+    padding: clamp(18px, 4vh, 44px) 0 clamp(14px, 3vh, 34px);
+    transition: opacity 0.4s ease;
 }
-.m5-invite.is-gone { opacity: 0; pointer-events: none; }
-
-.m5-medallion {
-    width: clamp(120px, 28vh, 230px);
-    max-width: 68%;
+.m5-invite.is-gone { opacity: 0; }
+.m5-motif {
+    width: min(74%, 330px);
     line-height: 0;
     color: var(--m5-henna);
-    opacity: 0.8;
-    animation: m5turn 44s linear infinite;
+    opacity: 0.82;
 }
-.m5-medallion svg { display: block; width: 100%; height: auto; }
-@keyframes m5turn { to { transform: rotate(360deg); } }
-
-.m5-body {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 4px clamp(10px, 2.2vw, 22px) 6px;
-    text-align: left;
-    /* lines entering or leaving the paper fade instead of being sliced */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px,
-        #000 calc(100% - 20px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 12px,
-        #000 calc(100% - 20px), transparent 100%);
-    scrollbar-width: thin;
-    scrollbar-color: rgba(92, 46, 12, 0.35) transparent;
+.m5-motif svg { display: block; width: 100%; height: auto; }
+.m5-hint {
+    margin: 0;
+    padding: 6px 14px;
+    background: none;
+    border: 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(19px, 2.2vw, 25px);
+    color: var(--m5-magenta);
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: fadePulse 2.4s ease-in-out infinite;
 }
-.m5-body::-webkit-scrollbar { width: 6px; }
-.m5-body::-webkit-scrollbar-thumb { background: rgba(92, 46, 12, 0.3); border-radius: 99px; }
+.m5-hint:hover { color: #8d0f45; }
 
+/* ---------- the letter ---------- */
+.m5-body { position: relative; text-align: left; }
 .m5-sheet {
     font-family: "Caveat", cursive;
     font-weight: 600;
     font-size: clamp(20px, 2.45vw, 27px);
     line-height: 1.78;
     color: var(--m5-henna);
-    /* fresh henna: raised and a touch glossy */
     text-shadow:
         0 1px 0 rgba(255, 252, 244, 0.85),
         0 0 1px rgba(92, 46, 12, 0.5),
@@ -3684,14 +3847,13 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
 }
 .m5-sheet p { margin: 0 0 1.05em; white-space: pre-wrap; }
 .m5-sheet p:last-child { margin-bottom: 0.2em; }
-.m5-sheet .m5-sign { margin-top: 1.3em; text-align: right; color: var(--m5-mag); }
+.m5-sheet .m5-sign { margin-top: 1.3em; text-align: right; color: var(--m5-magenta); }
 
-/* every letter inks in instead of popping */
 .m5-ch { opacity: 0; transition: opacity 0.26s ease-out; }
 .m5-ch.is-in { opacity: 1; }
 .m5-sheet.is-done .m5-ch { opacity: 1; transition: none; }
 
-/* ---------- The writing cone, in the card ---------- */
+/* ---------- the cone, writing ---------- */
 .m5-cone,
 .m5-fly {
     position: absolute;
@@ -3703,7 +3865,6 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
     pointer-events: none;
     will-change: transform;
 }
-/* the writing cone is eased frame by frame in JS, so no transition here */
 .m5-cone { transition: none; }
 .m5-fly { position: fixed; z-index: 120; transition: transform 1s cubic-bezier(0.4, 0.05, 0.25, 1); }
 
@@ -3723,200 +3884,292 @@ body.reading-m5 #back-to-shelf { background: rgba(14, 74, 52, 0.84); }
     width: calc(150px * var(--m5-cone-s));
     height: calc(150px * var(--m5-cone-s));
     transform: translate(calc(-26px * var(--m5-cone-s)), calc(-128px * var(--m5-cone-s)));
-    filter: drop-shadow(0 7px 12px rgba(8, 2, 6, 0.5));
+    filter: drop-shadow(0 7px 12px rgba(50, 6, 24, 0.45));
 }
 
-/* ---------- Footer: hint / skip ---------- */
-/* once the skip button goes, the strip under the letter goes with it */
-.m5-foot:not(:has(button:not([hidden]))) { min-height: 0; padding-top: 0; }
-.m5-foot {
-    position: relative;
-    min-height: 40px;
-    padding-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.m5-hint {
-    margin: 0;
-    font-family: "Caveat", cursive;
-    font-size: clamp(19px, 2.2vw, 25px);
-    color: var(--m5-mag);
-    animation: fadePulse 2.4s ease-in-out infinite;
-}
+/* ---------- skip ---------- */
+/* the same ghost pill the shelf and month three use, in henna */
+/* "show it all" floats over the page while the letter is being written, so
+   she never has to scroll to the bottom to find it. It sits bottom-left,
+   clear of the words (the page keeps the writing line in the upper half)
+   and clear of "there's more", which only ever shows once she is done. */
 .m5-skip {
+    position: fixed;
+    left: clamp(12px, 2.4vw, 26px);
+    bottom: clamp(14px, 3vh, 30px);
+    z-index: 120;
     margin: 0;
-    padding: 7px 18px;
-    font-family: "Pixelify Sans", monospace;
+    padding: 11px 18px;
+    min-height: 44px;
+    background: var(--burgundy);
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--frame-shadow);
+    font-family: inherit;
     font-size: clamp(11px, 1.5vw, 14px);
     letter-spacing: 1px;
-    color: var(--m5-paper);
-    background: var(--m5-green);
-    border: 2px solid var(--m5-gold);
-    border-radius: 999px;
+    color: var(--ink-light);
     cursor: pointer;
+    touch-action: manipulation;
+    animation: m5fadein 0.45s ease both;
     transition: transform 0.15s ease, background 0.2s ease;
 }
-.m5-skip:hover { transform: translateY(-2px); background: var(--m5-green2); }
+.m5-skip:hover { transform: translateY(-2px); background: #85143a; }
 
 /* ============================================================
-   The floor: thaal, diyas, dholki
+   "there's more" — the page scrolls, so say so
    ============================================================ */
-.m5-floor {
-    position: absolute;
-    bottom: 0;
+.m5-veil {
+    position: fixed;
     left: 0;
-    width: 100%;
-    z-index: 5;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 0 clamp(4px, 2vw, 40px);
+    right: 0;
+    bottom: 0;
+    height: clamp(74px, 10vh, 118px);
+    z-index: 6;
     pointer-events: none;
+    background: linear-gradient(to top, rgba(52, 6, 24, 0.34), rgba(52, 6, 24, 0));
+    animation: m5fadein 0.5s ease both;
 }
-.m5-floor > * { pointer-events: auto; }
-
-.m5-thaal-wrap { position: relative; line-height: 0; }
-.m5-thaal { width: clamp(132px, 23vw, 250px); line-height: 0; }
-.m5-thaal svg, .m5-dholki svg { display: block; width: 100%; height: auto; }
-.m5-dholki {
-    width: clamp(104px, 18vw, 198px);
-    line-height: 0;
-    filter: drop-shadow(0 8px 14px rgba(8, 2, 6, 0.5));
-}
-.m5-dupatta { transform-box: fill-box; transform-origin: 50% 0; animation: m5sway 7.5s ease-in-out infinite; }
-
-.m5-diyas {
-    flex: 1 1 auto;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: clamp(14px, 3.4vw, 54px);
-    padding-bottom: clamp(6px, 1.4vh, 16px);
-}
-.m5-diya { width: clamp(42px, 5.6vw, 72px); line-height: 0; position: relative; }
-.m5-diya svg { display: block; width: 100%; height: auto; }
-.m5-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: m5flame 1.15s ease-in-out infinite; }
-.m5-flame--in { animation-duration: 0.78s; }
-@keyframes m5flame {
-    0%, 100% { transform: scale(1, 1) skewX(0deg); }
-    25%      { transform: scale(0.93, 1.09) skewX(3.5deg); }
-    50%      { transform: scale(1.05, 0.94) skewX(-2deg); }
-    75%      { transform: scale(0.96, 1.05) skewX(2.5deg); }
-}
-.m5-pool { transform-box: fill-box; transform-origin: 50% 70%; animation: m5pool 1.9s ease-in-out infinite; }
-@keyframes m5pool {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50%      { opacity: 0.9;  transform: scale(1.1); }
-}
-
-/* ---------- The cone she taps ---------- */
-.m5-pick {
-    position: absolute;
+.m5-more {
+    position: fixed;
     left: 50%;
-    bottom: 32%;
-    width: clamp(66px, 9vw, 104px);
-    height: clamp(90px, 12vw, 140px);
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    transform: translateX(-50%);
+    bottom: clamp(16px, 3vh, 34px);
+    z-index: 7;
+    padding: 9px 20px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(18px, 2.2vw, 24px);
+    color: #fff;
+    background: var(--burgundy);
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--frame-shadow);
     cursor: pointer;
-    animation: m5lift 2.3s ease-in-out infinite;
-}
-.m5-pick svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 8px 12px rgba(8, 2, 6, 0.55)); }
-.m5-pick::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -6px;
-    width: 86%;
-    aspect-ratio: 1;
     transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(247, 221, 154, 0.5), rgba(247, 221, 154, 0) 68%);
-    animation: m5pool 2.3s ease-in-out infinite;
+    animation: m5fadein 0.5s ease both, m5bob 1.5s ease-in-out 0.5s infinite;
 }
-.m5-pick:hover { animation-play-state: paused; transform: translateX(-50%) translateY(-6px) rotate(-3deg); }
-.m5-pick[disabled] { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-@keyframes m5lift {
-    0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
-    50%      { transform: translateX(-50%) translateY(-7px) rotate(-3deg); }
-}
-/* the little "tap me" ring */
-.m5-pick::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 2%;
-    width: 46%;
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    border: 2px solid var(--m5-gold2);
-    border-radius: 50%;
-    animation: m5ring 2.1s ease-out infinite;
-}
-@keyframes m5ring {
-    0%   { opacity: 0.8; transform: translateX(-50%) scale(0.5); }
-    100% { opacity: 0;   transform: translateX(-50%) scale(2.1); }
+.m5-more span { display: inline-block; margin-left: 5px; }
+@keyframes m5fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m5bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
 }
 
 /* ============================================================
    Petals at the end
    ============================================================ */
 .m5-petals { position: fixed; inset: 0; z-index: 110; pointer-events: none; overflow: hidden; }
-.m5-petal {
-    position: absolute;
-    top: -6vh;
-    line-height: 0;
-    animation: m5fall linear forwards;
-}
+.m5-petal { position: absolute; top: -6vh; line-height: 0; animation: m5fall linear forwards; }
 .m5-petal svg { display: block; width: 100%; height: auto; }
 @keyframes m5fall {
-    0%   { opacity: 0;   transform: translate(0, 0) rotate(0deg); }
+    0%   { opacity: 0;    transform: translate(0, 0) rotate(0deg); }
     12%  { opacity: 0.95; }
-    100% { opacity: 0;   transform: translate(var(--dx, 0), 112svh) rotate(var(--dr, 360deg)); }
+    100% { opacity: 0;    transform: translate(var(--dx, 0), 112svh) rotate(var(--dr, 360deg)); }
 }
 
 /* ============================================================
    Sizes
    ============================================================ */
-/* On a wide screen the card stays 720px, so the space left over goes to the
-   decor -- otherwise there is a plain maroon field either side of it. */
 @media (min-width: 1100px) {
-    :root { --m5-cone-s: 0.54; --m5-gutter: clamp(150px, 16vw, 300px); }
-    /* on a wide floor the diyas sit along it rather than huddling together */
-    .m5-diyas { justify-content: space-evenly; gap: 0; }
-}
-@media (min-width: 1600px) {
-    :root { --m5-gutter: clamp(250px, 20vw, 400px); }
+    :root { --m5-cone-s: 0.54; }
 }
 
-@media (max-width: 700px) {
-    /* the floor pieces shrink with the screen, so the band they sit in has
-       to shrink too or the letter floats above a strip of empty ground */
-    :root { --m5-cone-s: 0.4; --m5-foot: clamp(98px, 13.5vh, 140px); }
-    .m5-floor { padding: 0 6px clamp(2px, 1vh, 10px); }
-    .m5-dholki { width: clamp(86px, 23vw, 124px); }
-    .m5-thaal { width: clamp(126px, 33vw, 182px); }
-    .m5-diya { width: clamp(46px, 13vw, 68px); }
-    .m5-diyas { gap: clamp(8px, 3.4vw, 20px); padding-bottom: 0; }
-    .m5-body { padding-left: 6px; padding-right: 6px; }
+@media (max-width: 760px) {
+    :root { --m5-cone-s: 0.4; }
+    .m5-page { padding-top: clamp(196px, 25vh, 244px);
+               padding-inline: calc(var(--m5-frame) + 10px); }
+    .m5-props { gap: 2px; padding-left: 2px; padding-right: 2px; }
 }
 
-@media (max-width: 420px) {
-    .m5-diyas > .m5-diya:nth-child(n + 4) { display: none; }
-}
-
-@media (max-height: 700px) {
-    :root { --m5-top: 74px; --m5-foot: 104px; }
-    .m5-thaal { width: clamp(118px, 20vw, 180px); }
-    .m5-dholki { width: clamp(92px, 15vw, 150px); }
+@media (max-width: 760px) {
+    /* a phone has no width to spare, so the floor band gets taller and
+       the props lean on height instead */
+    /* on a phone the props are limited by WIDTH, not height -- a tall
+       narrow screen made the band deep enough to push them off the side */
+    :root { --m5-propH: min(clamp(120px, 19vh, 186px), 36vw); }
+    .m5-matkas   { height: 58%; }
+    .m5-umbrella { height: 96%; }
+    .m5-dholki   { height: 54%; }
+    .m5-thaal-wrap { height: 47%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .m5-canopy, .m5-string, .m5-bulb, .m5-glint, .m5-flame, .m5-pool, .m5-medallion,
-    .m5-dupatta, .m5-pick, .m5-pick::before, .m5-pick::after, .m5-hint, .m5-hand { animation: none; }
+    .m5-strand, .m5-bulb, .m5-hang, .m5-glint, .m5-dupatta,
+    .m5-pick, .m5-pick::before, .m5-pick::after, .m5-hint, .m5-hand, .m5-more { animation: none; }
     .m5-cone, .m5-fly { transition: none; }
+}
+
+/* ---------- the photos ----------
+   Prints taped up like someone put them there by hand: a strip of washi
+   over one corner, a tilt, a caption in her handwriting underneath. */
+.m5-photo {
+    position: relative;
+    margin: 0;
+    padding: 8px 8px 10px;
+    background: #fffdf6;
+    border-radius: 2px;
+    box-shadow: 0 10px 26px rgba(60, 20, 8, 0.26), 0 2px 5px rgba(60, 20, 8, 0.18);
+}
+.m5-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* the print's shape is known, so the page never jumps when it loads
+       and nothing moves under her thumb */
+    aspect-ratio: 618 / 1100;
+    object-fit: cover;
+    background: #f3e7d6;
+    border-radius: 1px;
+}
+.m5-photo figcaption {
+    padding: 8px 2px 2px;
+    font-family: "Caveat", cursive;
+    font-size: clamp(14px, 1.35vw, 19px);
+    line-height: 1.25;
+    color: var(--m5-magenta);
+    text-align: center;
+}
+.m5-photo--l { transform: rotate(-2.4deg); }
+.m5-photo--r { transform: rotate(2.1deg); }
+.m5-photo--mid { transform: rotate(-1.4deg); }
+
+/* a strip of washi over the top corner */
+.m5-photo::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 72px;
+    height: 22px;
+    background: linear-gradient(100deg, rgba(226, 74, 116, 0.5), rgba(242, 134, 159, 0.42));
+    border-left: 1px dashed rgba(255, 255, 255, 0.5);
+    border-right: 1px dashed rgba(255, 255, 255, 0.5);
+}
+.m5-photo--l::before { left: -16px; transform: rotate(-8deg); }
+.m5-photo--r::before { right: -16px; transform: rotate(8deg); }
+.m5-photo--mid::before { left: 50%; margin-left: -52px; transform: rotate(-6deg); }
+
+/* ---------- the two in the margins, beside the letter ----------
+   Pinned to the window so they stay with her the whole way down. They sit
+   under the card in the stack, so if a narrow window ever squeezes them
+   the words still win. */
+.m5-sides {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    animation: m5fadein 0.8s ease both;
+}
+.m5-sides .m5-photo {
+    position: absolute;
+    /* Stood on the floor rather than hung at the window's middle, so a
+       taller print grows upward into the curtains instead of down over
+       the matkas and the thaal. */
+    bottom: calc(var(--m5-frame) + var(--m5-propH) + 16px);
+    /* As big as the stage honestly allows: the narrower of the gutter
+       beside the 720px card and the height between garland and floor. */
+    width: min(
+        clamp(150px, 18vw, 320px),
+        calc((100vw - 720px) / 2 - var(--m5-frame) - clamp(14px, 2.4vw, 46px) - 26px),
+        calc((100vh - var(--m5-frame) - var(--m5-propH)
+              - clamp(100px, 13vh, 164px) - 60px) / 1.84)
+    );
+}
+.m5-sides .m5-photo--l {
+    left: calc(var(--m5-frame) + clamp(14px, 2.4vw, 46px));
+    transform: rotate(-3.2deg);
+}
+.m5-sides .m5-photo--r {
+    right: calc(var(--m5-frame) + clamp(14px, 2.4vw, 46px));
+    transform: translateY(-16px) rotate(2.8deg);
+}
+
+/* ---------- the foot of the letter ---------- */
+.m5-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(10px, 2.4vw, 30px);
+    margin-top: clamp(26px, 5vh, 54px);
+    animation: m5fadein 0.7s ease both;
+}
+.m5-photos .m5-photo { flex: 0 1 clamp(120px, 38%, 250px); }
+.m5-photos .m5-photo--r { margin-top: clamp(8px, 1.6vh, 20px); }
+.m5-photos .m5-photo--mid { flex-basis: clamp(150px, 46%, 280px); }
+
+/* There is room in the margins here, so the pair hangs there instead and
+   the copies in the letter stand down. */
+@media (min-width: 1280px) {
+    .m5-photos .m5-photo--spare { display: none; }
+}
+/* ...and below that there are no margins, so the pair comes inside. */
+@media (max-width: 1279px) {
+    .m5-sides { display: none; }
+    .m5-photos .m5-photo--mid { flex-basis: 100%; max-width: clamp(150px, 46%, 280px); margin: clamp(14px, 2.6vh, 28px) auto 0; }
+}
+
+/* ---------- the way out, under the photo ---------- */
+.m5-end {
+    display: flex;
+    justify-content: center;
+    padding: clamp(24px, 4.5vh, 48px) 0 clamp(6px, 1.4vh, 16px);
+    animation: m5fadein 0.7s ease 0.2s both;
+}
+.m5-close {
+    padding: 12px 24px;
+    min-height: 46px;
+    background: var(--burgundy);
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--frame-shadow);
+    font-family: inherit;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 1px;
+    color: var(--ink-light);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+.m5-close:hover { transform: translateY(-2px); background: #85143a; }
+
+@media (max-width: 760px) {
+    /* still side by side on a phone, just smaller, so she sees them together */
+    .m5-photos { gap: 8px; }
+    .m5-photo { padding: 6px 6px 8px; }
+    .m5-photo::before { width: 54px; height: 17px; top: -9px; }
+    .m5-photo--l::before { left: -12px; }
+    .m5-photo--r::before { right: -12px; }
+    .m5-photo--mid::before { margin-left: -38px; }
+}
+
+/* ---------- "follow the mehndi" ----------
+   Shows only while she has scrolled away from the writing. Bottom centre,
+   clear of "show it all" on the left and of the words, which during the
+   writing never reach this far down the card. */
+.m5-follow {
+    position: fixed;
+    left: 50%;
+    bottom: clamp(14px, 3vh, 30px);
+    z-index: 120;
+    margin: 0;
+    padding: 11px 20px;
+    min-height: 44px;
+    background: var(--burgundy);
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--frame-shadow);
+    font-family: inherit;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 1px;
+    color: var(--ink-light);
+    cursor: pointer;
+    touch-action: manipulation;
+    transform: translateX(-50%);
+    animation: m5fadein 0.35s ease both;
+    transition: background 0.2s ease;
+}
+.m5-follow:hover { background: #85143a; }
+
+@media (max-width: 760px) {
+    /* the skip sits bottom-left, so nudge this one right of it */
+    .m5-follow { left: auto; right: clamp(12px, 3vw, 26px); transform: none; padding: 11px 14px; }
 }

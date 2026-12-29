@@ -20,21 +20,44 @@ const MONTH5 = {
   cardTitle: "for my zany",
 
   letter: [
-    "HIII BABYYYYY.\n5 MONTHS. I can't even believe it jaanu. 5 months of the prettiest girl in the world being mine.",
-    "Baby I still think about that economics reel. The random one that started everything. I had no idea it would turn into the best 5 months of my life. You came in so quietly jaanu. And now you're in everything. Every song I hear. Every sunset I see. Every little thing that makes me smile.",
-    "And this month I finally got to see you. My baby. In real life. Not on a screen, not in a voice note. Just you, standing right there. I don't think I heard a single thing anyone said around me. I was just looking at you, trying to believe you were really mine.",
-    "Baby I'm not gonna lie. This month wasn't always easy. Some days we felt so far. Some days I missed you so much I didn't know what to do with myself. But you know what I realised? Even on the days we barely talked, my heart never once looked anywhere else. It only ever looked for you. And it always will.",
-    "Because Zany I don't just love you on the good days. I love you on the tired days. The sad days. The days you feel off and don't even know why. I love every single version of you. And all of them are mine.",
-    "My princess. One day it's gonna be us. You walking in, and me forgetting how to breathe. Our families in one room. Saying qubool hai. And finally, finally never having to say goodbye to you again. Baby I've never wanted anything more in my life.",
-    "Zany you have no idea how lucky I feel. You love with your whole heart. Your family, your cousins, the little kids who follow you everywhere, the moon, a nice breeze, a random song in the car. You love everything so much. And somehow you still have so much love left for me. I'll never understand how I got this lucky.",
-    "And baby it's almost Januaryyyy. I'm so close jaanu. So close to holding your hand. So close to hugging you so tight I never have to let go. So close to seeing that smile where your eyes squint shut, right in front of me. I'm counting every single day.",
-    "Thank you for being my home jaanu. Thank you for loving me the way you do.",
-    "Happy 5 months meri jaan. I love you more than all the stars in the sky and every word I'll ever write ❤️❤️❤️❤️",
+    "HI MY BABY MY PRINCESS MY EVERYTHING.",
+    "I CAN'T BELIEVE IT'S BEEN 5 MONTHS. 5 months since I started living. Because life hadn't started before I met you.",
+    "Jaan I want to thank you for loving me like you do. For being the best girlfriend I could ever ask for. You make me the happiest always and I'm sooo happy you're mine.",
+    "I still think about our time as friends. I had no idea that being besties with you would turn into the best 5 months of my life. You're in everything I see now baby. Every sunset. Every song. Every thought that crosses my mind. You don't only make me smile. But you make my heart. My mind. My soul. All of me smile.",
+    "I FINALLY GOT TO SEE YOU THIS MONTH MY LOVE. IRL. I got to see my pretty girl. Not on a screen but right in front of me. It was hard to not faint bruh. I still can't believe I have the prettiest girl ever. You're not just pretty in pictures my love. You're the kind of pretty that's somehow even prettier in real life. The kind of pretty where you don't have to say any words, your eyes say all of them. The kind of pretty where I forget what I was saying when looking at you. Prettier than the prettiest sunsets and the prettiest flowers. You're my favorite view in the universe.",
+    "Meri jaan but I won't lie. This month wasn't easy. Some days we felt soo far. Some days I missed you so much I didn't know what to do with myself. But I realized that even on days where we barely talked, my heart still only wanted you. My heart still yearned for you. My heart still belonged to you. And it always will.",
+    "Because Zany. I love you on every kind of day. I love you when you're tired. When you're sad. The days you feel off and don't even know why. Baby you don't have to be okay for me to love you. You don't have to be smiling or yapping or happy all the time. You can always be you 🫶. The moon doesn't stop being beautiful when it's hidden behind the clouds, and neither do you. Every version of you is mine. And I love every single one ❤️",
+    "My princess one day it will be us 24/7 being together. Cuddling hugging and kissing all the time. I really can't wait. I can't wait to marry you Zany. I can't wait to see you walk in as the prettiest bride. I can't wait until home is somewhere we both live. I can't wait to do all the things we said we would do together. To spend the rest of my life with my wifey ❤️❤️",
+    "Zany you make me wanna be better. Like in every single way. A better person, a better boyfriend, a better everything. You believe in me even on the days I don't believe in myself. You make me the best version of myself my love. I'm the happiest with you. Before you I was just getting through the days. Now I look forward to every single one. And it's all because of you. I'm not the same guy I was 5 months ago. You didn't change me jaanu. You just brought out the best version of me that was always waiting for someone like you.",
+    "BABY IT'S ALMOST JANUARY. JUST A LITTLE BIT MORE UNTIL I SEE YOU. So close to holding your hand. So close to hugging you soooooo tight and not letting go. Hands on your waist 😛. So close to seeing your cutie face and your cutie smile where your eyes squint. So close to seeing my zanyyyyyyyy. I HAVE SO MUCH FUN WITH YOU I'M SOSOSOSOSO EXCITEDDDDD.",
+    "Thank you for being my home jaanu. Thank you for taking care of my heart and making me feel so loved. It's yours to keep for eternity 🫶",
+    "Happy 5 months my baby. I love you more than I could ever say. More than words could ever express. I love you forever my zany ❤️❤️❤️❤️❤️❤️❤️❤️❤️",
   ],
 
   signoff: "Yours for eternity,\nHissy 🫶",
 
-  /* ---------- Music. Leave `song` as "" for a quiet page. ---------- */
-  song: "song4.m4a",
-  volume: 0.2,
+  /* ---------- The two prints taped up beside the letter, one on each
+     side. On a phone there is no room in the margins, so they drop to the
+     bottom of the letter instead. ---------- */
+  sidePhotos: [
+    { src: "m5-us.jpg", alt: "Zany at a mehndi night", caption: "my pretty girl" },
+    { src: "m5-us2.jpg", alt: "Zany at a wedding, in lilac", caption: "my princess" },
+  ],
+
+  /* ---------- The photo inside the letter itself, at the end. ---------- */
+  photo: {
+    src: "m5-smile.jpg",
+    alt: "Zany smiling",
+    caption: "my favorite pic of my smiley jaanu",
+  },
+
+  /* ---------- The way out, under the photo. ---------- */
+  close: "← back to the months",
+
+  /* ---------- Music. Leave `song` as "" for a quiet page.
+     `volume` is 0 to 1, and it is a real level on her phone too: the track
+     is routed through a gain node because iOS ignores a plain volume.
+     Ishq Wala Love is a loud master, so it sits well under the others. --- */
+  song: "song5.m4a",
+  volume: 0.08,
 };
